@@ -1,7 +1,7 @@
 # 🚀 Skills
 
 <p align="center">
-  <img src="assets/skills-hero.png" alt="Skills — Reusable AI Agent Skills for Software Engineering" width="100%" />
+  <img src="assets/skills-readme-hero.png" alt="Skills — Reusable AI Agent Skills for Software Engineering" width="100%" />
 </p>
 
 <p align="center">
