@@ -45,6 +45,16 @@ The goal is simple: make AI-assisted development more consistent, reliable, and 
       <a href="skills/github-workflow/"><strong>Explore Skill →</strong></a>
     </td>
   </tr>
+  <tr>
+    <td width="50%">
+      <h3>👮 security-standard</h3>
+      Apply security, supply-chain, prompt-injection, permission,
+      and audit controls during software development and computer-assisted
+      work.
+      <br /><br />
+      <a href="skills/security-standards/"><strong>Explore Skill →</strong></a>
+    </td>
+  </tr>
 </table>
 
 ## 📦 Installation
