@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- `project-bootstrapper` skill for initializing projects for AI-assisted development through discovery, planning, governance design, scaffolding, validation, and handoff.
+- Agent-facing release workflow instructions in `prompts/release-workflow.md`.
+
 ## [1.3.0] - 2026-12-23
 
 ### Added
