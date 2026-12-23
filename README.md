@@ -47,12 +47,18 @@ The goal is simple: make AI-assisted development more consistent, reliable, and 
   </tr>
   <tr>
     <td width="50%">
-      <h3>👮 security-standard</h3>
+      <h3>👮 security-standards</h3>
       Apply security, supply-chain, prompt-injection, permission,
       and audit controls during software development and computer-assisted
       work.
       <br /><br />
       <a href="skills/security-standards/"><strong>Explore Skill →</strong></a>
+    </td>
+    <td width="50%">
+      <h3>🛠️ project-bootstrapper</h3>
+      Initializes new or existing projects for AI-assisted development: discovery, interview, product research and planning, agent and skill design, governance, scaffolding, validation, and handoff to the project Orchestrator.
+      <br /><br />
+      <a href="skills/project-bootstrapper/"><strong>Explore Skill →</strong></a>
     </td>
   </tr>
 </table>
@@ -75,12 +81,10 @@ npx skills add EDnotSheeran/skills --all
 
 ### 🎯 Install a specific skill
 
-```bash
-npx skills add EDnotSheeran/skills --skill conventional-commits
-```
+Replace `<skill-name>` with the folder name of the skill you want, for example `security-standards`:
 
 ```bash
-npx skills add EDnotSheeran/skills --skill github-workflow
+npx skills add EDnotSheeran/skills --skill <skill-name>
 ```
 
 ### 🌎 Global installation
