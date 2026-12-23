@@ -13,7 +13,9 @@ Use Git for local repository operations, GitHub CLI (`gh`) for supported remote 
 
 All GitHub-authored content must be written in English, regardless of the conversation language.
 
-`conventional-commits` remains the authority for commit-message rules and commit creation. Do not duplicate, redefine, or bypass that skill. When commit creation is required, defer to it. Do not add agent attribution or a contribution footprint to commit bodies.
+`conventional-commits` remains the authority for commit-message rules and commit creation. Do not duplicate, redefine, or bypass that skill. When commit creation is required, defer to it.
+
+Never add AI/agent attribution, co-author claims, or contribution metadata such as `Co-authored-by:` to commits, pull requests, Issues, comments, release notes, or any other Git/GitHub content. Do not claim authorship or contribution credit on behalf of an AI agent.
 
 ## Non-negotiable protection of the primary branch
 
