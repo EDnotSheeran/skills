@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-22
+
+### Changed
+
+- Updated `conventional-commits` skill to preserve the official capitalization of product names, technologies, languages, protocols, standards, and proper nouns in commit subjects.
+- Refined commit header formatting rules to allow Markdown links to related pull requests.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
