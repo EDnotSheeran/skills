@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Prohibited AI/agent attribution and co-author metadata across Git and GitHub content in `github-workflow`.
+
 ## [1.2.0] - 2026-12-22
 
 ### Changed
