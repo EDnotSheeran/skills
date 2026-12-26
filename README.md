@@ -61,6 +61,14 @@ The goal is simple: make AI-assisted development more consistent, reliable, and 
       <a href="skills/project-bootstrapper/"><strong>Explore Skill →</strong></a>
     </td>
   </tr>
+  <tr>
+    <td width="50%">
+      <h3>🚀 next-project-bootstrap</h3>
+      Bootstrap a Next.js project from scratch by running the recorded command sequence and documenting each step, command, and result.
+      <br /><br />
+      <a href="skills/next-project-bootstrap/"><strong>Explore Skill →</strong></a>
+    </td>
+  </tr>
 </table>
 
 ## 📦 Installation

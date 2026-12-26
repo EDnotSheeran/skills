@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-25
+
+### Added
+
+- `next-project-bootstrap` skill for capturing the exact Next.js project bootstrap process through recorded commands, user inputs, and results.
+
 ## [1.4.0] - 2026-12-23
 
 ### Added
