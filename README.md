@@ -61,6 +61,14 @@ The goal is simple: make AI-assisted development more consistent, reliable, and 
       <a href="skills/project-bootstrapper/"><strong>Explore Skill →</strong></a>
     </td>
   </tr>
+  <tr>
+    <td width="50%">
+      <h3>🧠 mega-brain</h3>
+      Primary conversational agent and core operational intelligence for an AI agent. Defines how to reason, decide, plan, execute, delegate, validate, manage uncertainty, and maintain continuity across tasks. Includes a paired Agent entry point at <code>agents/mega-brain/AGENT.md</code>.
+      <br /><br />
+      <a href="skills/mega-brain/"><strong>Explore Skill →</strong></a>
+    </td>
+  </tr>
 </table>
 
 ## 📦 Installation
