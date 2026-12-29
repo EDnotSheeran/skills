@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-29
+
+### Added
+
+- `mega-brain` skill: core operational intelligence for an AI agent — how to reason, decide, plan, execute, delegate, validate, manage uncertainty, and maintain continuity across tasks.
+- `mega-brain` agent (`agents/mega-brain/AGENT.md`): paired conversational entry point that loads and applies the Mega-Brain skill before substantive work.
+
 ## [1.4.0] - 2026-12-23
 
 ### Added
