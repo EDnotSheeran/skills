@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.1] - 2026-12-29
+
+### Added
+
+- `project-bootstrapper`: require presenting the complete set of options as a confirmation card before running interactive scaffold CLIs (e.g., `create-next-app`, `shadcn init`, or generator CLIs), forbidding silently assumed defaults, and inspecting installed tools and editor extensions before recommending tooling.
+- `.github/PULL_REQUEST_TEMPLATE.md`: standard pull request template.
+
 ## [1.5.0] - 2026-12-29
 
 ### Added
