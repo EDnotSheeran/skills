@@ -87,6 +87,8 @@ If the Harness cannot render interactive cards, use concise Markdown headings, n
 - Group independent questions when cards are available and this reduces friction.
 - Offer a grounded recommendation instead of making the user choose among technical details they do not need to decide.
 - Do not conduct an endless interview. Once enough information exists to make a sound proposal, proceed to planning and present assumptions for confirmation.
+- Before executing any interactive CLI scaffolding command (for example `create-next-app`, `shadcn init`, or generator CLIs), always present the complete set of its options to the user as a confirmation card BEFORE running it. This includes mutually exclusive choices such as linter/formatter selection, directory structure (`src/` vs root), compiler flags, and any files the command will add (e.g., `AGENTS.md`). Never silently assume defaults for options the user may care about.
+- When recommending tooling in such commands, first inspect the environment for globally installed tools and relevant editor extensions (for example a Biome CLI on PATH plus a VS Code extension), because existing installs strongly indicate user preferences that should be honored rather than overridden.
 
 ## Initialization workflow
 
