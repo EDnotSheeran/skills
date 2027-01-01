@@ -55,10 +55,14 @@ The goal is simple: make AI-assisted development more consistent, reliable, and 
       <a href="skills/security-standards/"><strong>Explore Skill →</strong></a>
     </td>
     <td width="50%">
-      <h3>🛠️ project-bootstrapper</h3>
-      Initializes new or existing projects for AI-assisted development: discovery, interview, product research and planning, agent and skill design, governance, scaffolding, validation, and handoff to the project Orchestrator.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🎨 web-design-guidelines</h3>
+      Design-first workflow for building polished, complete, responsive, and accessible web interfaces. Covers design judgment, visual validation loops, and completion awareness standards.
       <br /><br />
-      <a href="skills/project-bootstrapper/"><strong>Explore Skill →</strong></a>
+      <a href="skills/web-design-guidelines/"><strong>Explore Skill →</strong></a>
     </td>
   </tr>
   <tr>
