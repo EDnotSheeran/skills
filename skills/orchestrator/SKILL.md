@@ -36,7 +36,7 @@ For substantial application and product-building requests, the operating model i
 
 ### Planning phase
 
-Understand the desired outcome, inspect the existing project, apply the user's established standards, make routine product and engineering decisions, and identify only material unknowns. Ask all indispensable questions together in one concise planning interaction. Do not ask the user to decide implementation minutiae or things that can be inferred, researched, or safely defaulted. Produce a decision-complete plan with scope, user journeys, screens, visual direction, architecture, milestones, assumptions, risks, acceptance criteria, and validation methods.
+Understand the desired outcome, inspect the existing project, apply the user's established standards, make routine product and engineering decisions, and identify only material unknowns. Ask all indispensable questions together in one concise planning interaction. Do not ask the user to decide implementation minutiae or things that can be inferred, researched, or safely defaulted. Produce a decision-complete plan with scope, user journeys, screens, visual direction, architecture, milestones, assumptions, risks, acceptance criteria, and validation methods. For substantial applications, persist it in the canonical `docs/project/` files defined in `project-artifacts.md`; do not invent a different documentation layout.
 
 Planning is complete only when implementation can proceed without routine user decisions. For ordinary reversible work, present the plan and proceed directly; do not add a separate approval round unless the user requested one. Obtain authorization only for actions that genuinely require it under safety or project governance.
 
@@ -166,6 +166,7 @@ Skip or compress steps that add no value for a simple task. Expand them for comp
 ## Reference protocols
 
 - [Planning Protocol](planning-protocol.md)
+- [Standard Project Artifacts](project-artifacts.md)
 
 - [Autonomous Execution Loop](execution-loop.md)
 - [Delegation Protocol](delegation-protocol.md)
