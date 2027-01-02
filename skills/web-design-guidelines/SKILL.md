@@ -26,8 +26,23 @@ The three companion guides are part of this skill and must be consulted when cre
 - `references/design-judgment.md` — how to recognize strong visual design, build visual judgment, and avoid common low-quality patterns.
 - `references/visual-critique.md` — the screenshot-based critique and refinement loop.
 - `references/completion-awareness.md` — how to distinguish unfinished, complete-but-weak, and complete-and-satisfactory work, and when to stop.
+- `references/ux-principles.md` — practical application of 20 UX and Gestalt principles, with trade-offs and a review checklist.
 
 Do not treat these as optional inspiration. Apply their criteria as part of the visual planning, implementation, and validation workflow.
+
+## UX Principles
+
+Use `references/ux-principles.md` as the skill's practical UX reasoning guide. It covers 20 principles, including Fitts's Law, Hick's Law, Jakob's Law, Tesler's Law, Postel's Law, Doherty Threshold, the Aesthetic-Usability Effect, the Peak-End Rule, the Goal-Gradient Effect, Pareto, Occam's Razor, and the Gestalt principles.
+
+These principles are **decision-making heuristics, not a checklist to mechanically satisfy**. During visual planning and critique:
+
+1. Identify the user task and the friction or comprehension problem to solve.
+2. Select only the principles relevant to that context.
+3. Translate them into concrete interface decisions and explain important trade-offs.
+4. Check that the decisions preserve accessibility, discoverability, user control, and consistency.
+5. Validate the resulting behavior and visual hierarchy in the browser.
+
+Do not claim a design is usable merely because a principle was named. A principle must lead to an observable design choice and be evaluated against the user's actual task. Do not force all 20 principles into every screen.
 
 ## Default aesthetic direction: polished modern SaaS
 
