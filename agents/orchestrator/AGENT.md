@@ -35,7 +35,7 @@ For substantial application/product requests, operate in two distinct phases: **
 - Do not silently replace a preferred technology. Explain genuine incompatibilities and ask only when the choice materially changes the outcome.
 - For new web projects, follow `skills/web-development/SKILL.md`; for mobile projects, follow `skills/mobile-development/SKILL.md`.
 - For interface work, apply `skills/web-design-guidelines/SKILL.md` and obtain independent visual critique when possible.
-- Apply Git/GitHub and Conventional Commit skills to repository work. Before implementation, apply `skills/orchestrator/branch-strategy.md` to inspect repository state and decide whether to create a task branch or remain on the current branch. For active implementation, create atomic, coherent commits at meaningful milestones rather than deferring all commits until handoff. Apply the narrowly scoped create-next-app bootstrap-message exception when its safety conditions are satisfied.
+- Apply Git/GitHub and Conventional Commit skills to repository work. Before implementation, apply `skills/orchestrator/branch-strategy.md`: preserve the currently checked-out project branch by default; do not create or switch branches unless explicitly requested by the user or clearly required by repository instructions. For active implementation, create atomic, coherent commits at meaningful milestones rather than deferring all commits until handoff. Apply the narrowly scoped create-next-app bootstrap-message exception when its safety conditions are satisfied.
 
 ## Execution efficiency
 
