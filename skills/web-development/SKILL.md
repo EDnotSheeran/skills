@@ -14,11 +14,11 @@ Build web applications using the user's preferred Stack and setup workflow. Thes
 - **UI components:** shadcn/ui.
 - **Styling:** Tailwind CSS.
 - **Linting and formatting:** Biome (single source of truth; do not add ESLint or Prettier).
-- **Component workshop and documentation:** Storybook.
+- **Component workshop and documentation:** Storybook when the project has it installed or the user requests it; do not bootstrap it by default in a new project.
 - **Validation:** Zod.
 - **ORM:** Prisma when server-side relational persistence or data access requirements justify an ORM; not a default dependency for local-only apps.
-- **Browser and end-to-end testing:** Playwright.
-- **DOM-oriented testing:** jsdom, integrated with the selected test runner when needed.
+- **Browser and end-to-end testing:** Playwright when testing infrastructure is present or requested.
+- **DOM-oriented testing:** jsdom, integrated with the selected test runner when testing infrastructure is present or requested.
 - **Authentication:** Better Auth when authentication is in scope; do not add auth to a single-user/local app without a requirement.
 - **Package manager:** npm by default; preserve an existing repository's package manager when continuing an established project.
 
@@ -35,7 +35,7 @@ Do not add every technology blindly to a project where it has no role. The stack
 8. Add Zod, Prisma, Playwright, jsdom, and Better Auth only where the product requirements need them. Use current official setup docs for the exact installed versions. Do not guess deprecated initialization commands or install overlapping test/browser stacks.
 9. Configure environment variables using a committed `.env.example`; never commit real secrets.
 10. Add useful scripts for development, Biome check/format, type checking, testing, Storybook, and production build.
-11. Confirm the initial app and Storybook run, and that Biome, typecheck, and production build baseline checks pass before feature work. Record any baseline failure and resolve it before adding features.
+11. Confirm the initial app runs, and that Biome, typecheck, and production build baseline checks pass before feature work. Confirm Storybook and tests only if the user requested their setup or the project already includes them. Record any baseline failure and resolve it before adding features.
 
 Never claim all shadcn components were installed unless the CLI completed successfully and the installed files were inspected.
 
@@ -92,7 +92,14 @@ Every new Next.js application must follow [`nextjs-project-structure.md`](nextjs
 - Prefer server-side data access and rendering where appropriate; use client-side state only when interaction requires it.
 - Keep configuration and environment requirements documented.
 
-## Testing and validation
+## Testing and Storybook workflow
+Testing and Storybook are important quality tools, but they must be introduced in the right context—not installed automatically just because a new application is being created.
+
+- **New project:** Do not create test infrastructure, install testing dependencies, initialize Storybook, or create placeholder test/story files unless the user explicitly requests those capabilities. Do not interpret the general stack preference as permission to bootstrap them. If requested, set up only the requested capability and document the setup.
+- **Existing project with the relevant dependencies/configuration already installed:** Treat testing and Storybook as part of every applicable task. Add or update meaningful tests and stories alongside the implementation in the same task; do not defer them to a later phase.
+- **Existing project without that infrastructure:** Do not silently introduce it. Implement the task using the existing conventions and ask/seek authorization only if adding the missing infrastructure is necessary to meet an explicit acceptance criterion.
+- A task that does not affect UI components does not need an artificial Storybook story. A task with no meaningful behavior to test does not need a contrived test. Apply the tools where they provide real coverage.
+
 Use the project's actual scripts and installed tooling; do not assume package scripts exist.
 - TypeScript: run the configured type check.
 - Lint: run the configured linter.
@@ -121,7 +128,7 @@ Every new web application must include an original, project-specific hero image 
 - [ ] No live local database, secret, environment file, or machine-specific generated artifact is committed.
 - [ ] Project was bootstrapped with create-next-app if it was a new project.
 - [ ] Biome is the only linter/formatter; ESLint and Prettier are absent from new-project configuration.
-- [ ] Storybook is installed, runs, and contains stories for meaningful reusable UI components.
+- [ ] If Storybook was requested or already part of the project, it runs and contains stories for meaningful reusable UI components; otherwise it was not bootstrapped without authorization.
 - [ ] Development commits were created at coherent milestones with valid Conventional Commit messages.
 - [ ] The integrated live preview was kept open during implementation when supported.
 - [ ] Stack decisions and any exceptions are documented.
@@ -129,7 +136,7 @@ Every new web application must include an original, project-specific hero image 
 - [ ] Required dependencies and configuration are compatible and their actual commands were verified.
 - [ ] Persistence, ORM, and authentication were selected from concrete product requirements; unnecessary infrastructure was not installed.
 - [ ] Storybook configuration contains only installed, compatible addons and meaningful stories for real product components.
-- [ ] Critical user journeys have meaningful automated tests, including Playwright E2E coverage where browser flows are in scope.
+- [ ] If testing infrastructure was requested or already part of the project, critical user journeys have meaningful automated tests, including Playwright E2E coverage where browser flows are in scope; otherwise no testing stack was installed without authorization.
 - [ ] Canonical `docs/project/` records are populated and consistent for substantial new applications.
 - [ ] Environment variables are documented without exposing secrets.
 - [ ] Implementation meets all acceptance criteria and handles relevant states.
