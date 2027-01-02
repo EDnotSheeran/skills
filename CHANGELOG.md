@@ -8,6 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Adaptive Git branch strategy for the Orchestrator, including repository-state inspection, criteria for creating or reusing branches, protection of existing work, and recording the decision in project planning.
 - Practical UX principles guide covering 20 UX and Gestalt principles, contextual application, trade-offs, interface examples, and a review checklist for the web design skill.
 - Evidence-based task lifecycle with fixed statuses, allowed transitions, dependency handling, independent review, acceptance evidence, blocker records, and interruption recovery.
 - Canonical project documentation layout under `docs/project/` with fixed project brief, plan, task tracker, decision log, architecture, and validation records.
@@ -19,6 +20,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Made branch selection a mandatory planning decision for substantial work, with the strategy recorded alongside project decisions and milestones.
 - Rewrote repository identity language in the first person.
 - Standardized new Next.js projects on Biome instead of ESLint/Prettier, added Storybook, placed the root route directly in `src/app/page.tsx`, and made route groups optional.
 - Added a narrowly scoped exception to normalize the unpublished generated create-next-app initial commit.
