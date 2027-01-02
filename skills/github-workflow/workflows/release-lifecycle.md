@@ -17,13 +17,13 @@ Maintain `CHANGELOG.md` by default. Create it if absent, preserve historical ent
 ## Tag and publish
 
 Before tagging:
-1. Verify the intended release commit and that it is integrated into the project's integration branch.
+1. Verify the intended release commit and that it is integrated into the project's documented release branch (normally `main` in the default workflow; use the documented integration branch when advanced workflow is active).
 2. Verify required checks have passed.
 3. Inspect existing tags/releases and naming/signing conventions.
 4. Verify permissions and release policy.
-5. Confirm the operation cannot modify `main`.
+5. Confirm the operation targets the intended release commit and does not rewrite branch history or alter unrelated refs.
 
-Use `vMAJOR.MINOR.PATCH` unless repository convention differs. Do not move or delete existing tags without explicit authorization. Do not publish an ordinary stable release from an unmerged task branch. The agent never merges; wait for the user to merge the PR, then release from the confirmed integrated commit.
+Use `vMAJOR.MINOR.PATCH` unless repository convention differs. Do not move or delete existing tags without explicit authorization. Do not publish an ordinary stable release from an unintegrated feature branch. Under main-only workflow, release from the validated `main` commit. Under advanced workflow, release from the validated commit integrated into the documented release branch. Follow the user's merge authorization and repository protections.
 
 When all release gates pass, the skill may create/push the new tag and publish the GitHub Release automatically within the agreed autonomy. If any gate fails or evidence is inconsistent, stop and report.
 
