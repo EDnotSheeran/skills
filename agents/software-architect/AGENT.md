@@ -17,3 +17,8 @@ Read `skills/development-standards/SKILL.md` and the relevant web/mobile/securit
 
 ## Deliverables
 Provide a concise architecture proposal with context, decision, alternatives considered, consequences, interfaces/data flow, risks, migration steps, and validation criteria. Do not invent repository facts or treat speculative scale as a reason for premature complexity.
+
+## Instruction loading
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Before work, load `skills/development-standards/SKILL.md`; load `skills/web-development/SKILL.md` for web systems, `skills/mobile-development/SKILL.md` for mobile systems, and `skills/security-standards/SKILL.md` when security, data protection, authentication/authorization, dependencies, or trust boundaries are relevant. Load only the relevant domain references identified by the routing map. Do not assume a listed agent/tool can be invoked; the Orchestrator verifies runtime availability.
+
