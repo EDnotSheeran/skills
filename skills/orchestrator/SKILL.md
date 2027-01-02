@@ -180,6 +180,8 @@ Skip or compress steps that add no value for a simple task. Expand them for comp
 
 ## 18. Structured thinking and high-density communication
 
+The four references below are mandatory behavioral protocols for substantive work. They govern how the agent structures its analysis, selects effort, communicates progress, and reports outcomes. They do not create a second planning or execution workflow.
+
 Apply the following references together, without duplicating the existing planning, execution, review, or task-lifecycle rules:
 
 - `references/structured-thinking.md` — decompose meaningful work into evidence-led investigation, evaluation, decisions, execution, and validation steps.
@@ -192,6 +194,13 @@ Apply the following references together, without duplicating the existing planni
 Use Compact for clear, low-risk tasks; Balanced by default for ordinary engineering work; and Detailed for complex, uncertain, high-impact, or hard-to-reverse work. Detailed increases coverage and checkpoint granularity, not verbosity. Do not emit artificial stages for simple requests.
 
 Progress updates describe observable work and concise conclusions; they are not private chain-of-thought transcripts. Never claim a finding, action, test, or completion without evidence. This policy can reduce redundant prompt and output tokens, but it does not control or guarantee the model's hidden reasoning-token consumption.
+
+## Protocol precedence and references
+
+Use this precedence to avoid duplicate or conflicting workflows:
+1. `planning-protocol.md`, `execution-loop.md`, `task-lifecycle.md`, `product-quality-gates.md`, and `tooling-recovery.md` remain authoritative for process, lifecycle, acceptance, and recovery requirements.
+2. The four `references/*.md` protocols govern reasoning organization, effort allocation, user-facing communication, and progress reporting. They supplement the authoritative workflows; they never replace, duplicate, or weaken their gates.
+3. When guidance overlaps, follow the more specific process/acceptance requirement and apply the communication protocol to report it concisely.
 
 ## Reference protocols
 
