@@ -14,7 +14,7 @@ At review, inspect the actual repository—not only plans or summaries—and ver
 - Required tooling is configured and usable, not merely listed as dependencies.
 - Canonical file and folder ownership is respected.
 - New routes, components, schemas, and server modules are placed correctly.
-- Dependencies are justified by actual imports/use; remove accidental, duplicate, or unused dependencies.
+- Dependencies and UI components are justified by actual requirements and imports/use; flag accidental, duplicate, bulk-installed, or unused dependencies.
 - Existing project conventions are preserved unless a deviation is justified and approved.
 
 A mandatory standard that is unmet is a failed criterion. Do not silently waive it because the application appears to work. For an existing project, distinguish a pre-existing deviation from a regression introduced by the task; do not perform a broad migration without authorization. Record justified deviations in DECISIONS.md and ARCHITECTURE.md.
@@ -22,6 +22,14 @@ A mandatory standard that is unmet is a failed criterion. Do not silently waive 
 ## 2. Tooling and implementation integrity
 
 For new web applications, verify actual operation—not just manifest entries—for Biome, Storybook, the selected test runner, Playwright where browser journeys apply, typecheck, and production build. Confirm Storybook has meaningful stories for real product components and no broken references to absent addons. Confirm tests contain behavior assertions and were executed. Check that the README no longer contains the default scaffold instructions and describes the real product, scripts, setup, and limitations. For substantial projects, verify all six canonical `docs/project/` records are populated and consistent with the code. Review dependency and persistence choices against actual product requirements; flag unnecessary databases, ORMs, authentication, or services. Apply `tooling-recovery.md` and its retry budget to setup failures. A tool installed but not verified is not a passing criterion.
+
+## 2A. Git delivery and repository integrity
+
+For every new application or repository-backed code implementation, Git is a mandatory delivery criterion, not an optional enhancement. Inspect the actual repository/worktree, branch, status, remotes, tracking, and history. If the user or project context identifies an existing remote, verify and reconcile it before implementation; never silently ignore it or create unrelated history. If no local Git repository exists, initialize one before substantive feature work unless the user explicitly declines or the runtime demonstrably cannot. Do not disable Git in scaffold commands by default.
+
+Verify an initial baseline commit after a coherent, validated scaffold and meaningful atomic Conventional Commits at implementation milestones. Inspect each diff and stage only task-owned files; exclude secrets, local databases, dependencies, generated outputs, test traces, browser profiles, and unrelated user work. Verify commit hashes, included files, and final working-tree state. A local commit is distinct from a remote push, repository creation, PR, or deployment; those remote actions remain subject to their own authorization.
+
+A missing required commit is a delivery blocker. Mark Git delivery **fail** or **not checked**, state the exact reason, and do not declare the code task complete or versioned. The only acceptable exceptions are explicit user refusal or a demonstrated runtime limitation, both recorded in the final report and project records.
 
 ## 3. Functional acceptance
 
