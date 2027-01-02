@@ -19,6 +19,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Rewrote repository identity language in the first person.
+- Standardized new Next.js projects on Biome instead of ESLint/Prettier, added Storybook, placed the root route directly in `src/app/page.tsx`, and made route groups optional.
+- Added a narrowly scoped exception to normalize the unpublished generated create-next-app initial commit.
 - Renamed the primary `mega-brain` skill and agent to `orchestrator`.
 - Reorganized the README catalogue around Core, GitHub, Web, Mobile, and Security domains.
 - Strengthened the primary agent's maximum-practical-autonomy default, accountability, independent review, correction, and evidence-backed completion.
