@@ -14,13 +14,14 @@ Build native mobile experiences using Expo and React Native. This is the default
 - **Language:** TypeScript.
 - **Navigation:** Expo Router by default for new Expo projects, unless current official guidance or a concrete project requirement supports another choice.
 - **Testing:** use the current Expo-compatible React Native testing ecosystem and device/browser automation appropriate to the project.
+- **Package manager:** npm by default; preserve an existing repository's package manager when continuing an established project.
 
 Do not use Next.js or web-only UI primitives as the mobile application foundation. Do not introduce an alternative mobile framework without explaining a material reason and obtaining the necessary decision.
 
 ## New project initialization
 1. Inspect the directory and existing files; never overwrite an existing project accidentally.
 2. Check current official Expo documentation and supported SDK/Node compatibility.
-3. Bootstrap using the official `create-expo-app` command. Never hand-create an Expo project scaffold.
+3. Bootstrap using the official `create-expo-app` command: `npx create-expo-app@latest <project-name>`. Never hand-create an Expo project scaffold.
 4. Select a maintained TypeScript template and Expo Router when appropriate.
 5. Use Expo-managed packages and `npx expo install` for native dependencies so versions match the installed SDK.
 6. Start the app and verify it runs in the available simulator, emulator, or Expo Go environment before substantial feature work.
