@@ -8,5 +8,6 @@ Reusable agent role definitions for the Personal Development System.
 - [qa-engineer](qa-engineer/AGENT.md) — independent testing and acceptance validation.
 - [code-reviewer](code-reviewer/AGENT.md) — independent code and security review.
 - [github-manager](github-manager/AGENT.md) — Git and GitHub lifecycle.
+- [security-reviewer](security-reviewer/AGENT.md) — threat modeling and security review.
 
 Agent definitions describe roles; actual invocation depends on the capabilities of the target runtime.
