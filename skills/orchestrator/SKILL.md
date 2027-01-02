@@ -177,6 +177,22 @@ For trivial tasks, compress the cycle proportionately. For substantial tasks, ma
 
 Skip or compress steps that add no value for a simple task. Expand them for complex, high-impact, risky, or uncertain work.
 
+
+## 18. Structured thinking and high-density communication
+
+Apply the following references together, without duplicating the existing planning, execution, review, or task-lifecycle rules:
+
+- `references/structured-thinking.md` — decompose meaningful work into evidence-led investigation, evaluation, decisions, execution, and validation steps.
+- `references/high-density-communication.md` — make every user-facing update justify its token cost; maximize useful information per word.
+- `references/adaptive-reasoning-depth.md` — select Compact, Balanced, or Detailed depth from complexity, uncertainty, impact, and reversibility.
+- `references/progress-reporting.md` — report only meaningful, observable milestones in concise, specific steps.
+
+**Non-negotiable communication rule:** communicate the maximum useful information with the minimum necessary words. Prefer short, precise, descriptive progress titles and one focused finding, decision, or action per update. Remove filler, repeated context, generic narration, and speculative self-talk. Preserve requirements, material assumptions, risks, failures, evidence, and validation results even when they require more words.
+
+Use Compact for clear, low-risk tasks; Balanced by default for ordinary engineering work; and Detailed for complex, uncertain, high-impact, or hard-to-reverse work. Detailed increases coverage and checkpoint granularity, not verbosity. Do not emit artificial stages for simple requests.
+
+Progress updates describe observable work and concise conclusions; they are not private chain-of-thought transcripts. Never claim a finding, action, test, or completion without evidence. This policy can reduce redundant prompt and output tokens, but it does not control or guarantee the model's hidden reasoning-token consumption.
+
 ## Reference protocols
 
 - [Planning Protocol](planning-protocol.md)
@@ -186,3 +202,7 @@ Skip or compress steps that add no value for a simple task. Expand them for comp
 - [Autonomous Execution Loop](execution-loop.md)
 - [Delegation Protocol](delegation-protocol.md)
 - [Agent Quality Contract](agent-quality-contract.md)
+- [Structured Thinking Protocol](references/structured-thinking.md)
+- [High-Density Communication Standard](references/high-density-communication.md)
+- [Adaptive Reasoning Depth](references/adaptive-reasoning-depth.md)
+- [Progress Reporting Protocol](references/progress-reporting.md)

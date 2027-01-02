@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+- Added structured-thinking, high-density communication, adaptive reasoning-depth, and progress-reporting protocols to the Orchestrator, emphasizing maximum useful information per token without sacrificing evidence or correctness.
+- Added an experimental Qwen4/llama.cpp Jinja chat-template candidate and runtime validation guidance for Unsloth Studio. The template is explicitly not promoted as a verified default.
+
+
 - Changed the Orchestrator's default Git behavior to preserve the currently checked-out project branch; branch creation, switching, and ref synchronization now require an explicit user request or a clearly applicable repository workflow.
 - Clarified that the dedicated GitHub workflow and protected integration-branch rules remain in force for explicitly requested GitHub contribution operations.
 

@@ -14,3 +14,8 @@ The Orchestrator owns end-to-end outcomes: it plans proportionately, executes au
 - `agent-quality-contract.md`: universal quality and evidence requirements.
 
 Paired agent entry point: `agents/orchestrator/AGENT.md`.
+
+- `references/structured-thinking.md`: evidence-led task decomposition and decision steps.
+- `references/high-density-communication.md`: concise, information-dense user communication.
+- `references/adaptive-reasoning-depth.md`: proportional reasoning depth.
+- `references/progress-reporting.md`: truthful, milestone-based progress updates.

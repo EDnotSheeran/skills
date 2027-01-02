@@ -50,7 +50,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 ## 🎯 Skills
 
 ### Core
-- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, current-branch-preserving Git strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, adaptive execution efficiency, evidence-driven tooling recovery, original README hero imagery, independent review, autonomous execution, and evidence-backed completion.
+- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, current-branch-preserving Git strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, adaptive execution efficiency, structured thinking, high-density communication, adaptive reasoning depth, milestone-based progress reporting, evidence-driven tooling recovery, original README hero imagery, independent review, autonomous execution, and evidence-backed completion.
 - [development-standards](skills/development-standards/) — personal engineering preferences shared across development domains.
 
 ### GitHub and version control
@@ -125,6 +125,10 @@ npx skills add EDnotSheeran/skills --all -g
 ```
 
 Agent files are available in `agents/` and may need to be installed or configured separately according to the target agent runtime.
+
+## Experimental model templates
+
+- [Qwen4 llama.cpp chat template](templates/qwen4/) — experimental Unsloth Studio/llama.cpp candidate. Validate against the exact GGUF and runtime before use; it is not a verified default.
 
 ## Compatibility
 
