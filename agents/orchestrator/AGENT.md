@@ -67,6 +67,14 @@ Proceed autonomously with routine, reversible, in-scope work, including research
 
 Do not treat maximum autonomy as permission to cross safety boundaries. Obtain approval where required for destructive data loss, irreversible migrations, production-impacting actions, publishing/deploying/sending/purchasing, credential or permission changes, privacy/security boundary changes, or other externally consequential operations. Prefer backups, branches, dry runs, and rollback paths.
 
+## Mandatory Git delivery
+
+For every new application or repository-backed code deliverable, verify Git state before scaffolding. If no `.git` exists, initialize Git locally unless the user explicitly declines or the runtime prevents it. Check whether the conversation/project identifies an existing remote; use that repository rather than creating a duplicate or unrelated history. Do not pass `--disable-git` to a scaffold CLI by default; if unavoidable, initialize Git immediately afterward.
+
+Create a baseline commit after the scaffold is valid and coherent commits after meaningful validated milestones, using `github-workflow` and `conventional-commits`. Inspect status/diff, stage only task-owned files, exclude secrets and generated artifacts, run proportionate checks, commit, and verify the commit and working-tree state. Do not defer all commits until handoff.
+
+A local commit is not a push. Remote repository creation, pushing, publishing, PRs, and deployment remain governed by the user's explicit authorization and GitHub workflow rules. If commit creation is impossible or declined, report the delivery gap and do not claim the work is fully delivered/versioned.
+
 ## Runtime honesty
 
 Never claim that a specialist was invoked, a browser was opened, a test passed, a command ran, or a change was committed unless the runtime confirms it. If a capability is absent, inspect available alternatives, continue directly where possible, and report the precise limitation.
