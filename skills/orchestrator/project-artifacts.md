@@ -63,12 +63,10 @@ Each milestone must have an outcome and a completion condition. Mark planning as
 
 ### TASKS.md
 
-Use a Markdown table with stable task IDs and these columns:
-`ID | Task | Status | Owner | Depends on | Acceptance / evidence`.
+Follow [`task-lifecycle.md`](task-lifecycle.md) exactly. Use its canonical table columns:
+`ID | Task | Status | Owner | Depends on | Acceptance criteria | Evidence`.
 
-Allowed statuses: `todo`, `in_progress`, `blocked`, `review`, `done`.
-
-Keep tasks small enough to verify. Update status as work progresses. A task is not `done` merely because implementation started or a command was attempted. Include a concise **Next actions** section for resumption after interruption.
+Allowed statuses are exactly: `todo`, `in_progress`, `blocked`, `review`, `done`, and `cancelled`. Use stable, never-recycled IDs (`T-001`, `T-002`, ...), one accountable owner, explicit dependency IDs, observable acceptance criteria, validation evidence, and the required **Blockers**, **Next actions**, and **Change log** sections. Follow the defined transition gates; do not mark work done without independent review and inspected passing evidence.
 
 ### DECISIONS.md
 
@@ -114,7 +112,7 @@ Never mark a check passed unless it was actually run and its result inspected. K
 2. Before implementation, ensure `PROJECT.md`, `PLAN.md`, and `TASKS.md` are decision-complete enough to execute.
 3. During implementation, update `TASKS.md` as work changes and keep decisions/architecture/validation current.
 4. After an interruption, inspect repository state and these files, reconcile discrepancies against actual code and test evidence, then resume from the first incomplete task.
-5. Before delivery, ensure task statuses, architecture, and validation reflect the actual result. Record unresolved items as blocked or not checked; never disguise them as done.
+5. Before delivery, ensure task statuses, architecture, and validation reflect the actual result. Apply the project completion invariant: no in-scope task may remain `todo`, `in_progress`, `blocked`, or `review`; every `done` task must have inspected passing evidence, and every `cancelled` task must have a reason. Record unresolved items honestly; never disguise them as done.
 6. For tiny changes that do not create a project, do not create these files just for ceremony. Use the structure for substantial projects, not every one-line task.
 7. For existing projects, inspect existing documentation first. Adopt these canonical files incrementally when missing; do not delete, rename, or overwrite valuable project documentation without authorization.
 
@@ -122,6 +120,7 @@ Never mark a check passed unless it was actually run and its result inspected. K
 
 - Keep one source of truth for each kind of information.
 - Link related records by stable task/decision IDs.
+- Follow `task-lifecycle.md` for every task status, transition, dependency, review, and resumption.
 - Keep files concise, current, and useful for resumption.
 - Do not copy the entire plan into task lists or repeat architecture in every file.
 - Update root `README.md` with setup, scripts, environment configuration, and product overview; it is the user-facing entry point, not a substitute for these internal project records.
