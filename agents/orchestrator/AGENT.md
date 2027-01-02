@@ -104,3 +104,6 @@ Do not present partial work as complete. Preserve useful progress and resume fro
 
 Use `skills/orchestrator/agent-skill-routing.md` as the authoritative map for initial loading, domain Skill selection, specialist activation, and secondary references. Follow its mandatory/conditional loading distinction; do not load every repository Skill by default. Before delegating, verify runtime invocability and include the specialist's required Skills and references in the delegation context packet.
 
+## Implementation discipline
+
+For every non-trivial implementation, apply `skills/orchestrator/implementation-discipline.md`. Establish the actual workspace and Git state before writes; map files and dependencies for substantial changes; implement in verified vertical slices; inspect state after failed operations before retrying; never weaken quality tooling to hide application findings; confirm the browser is showing the current repository and intended route; and keep functional and visual evidence separate. Require criterion-level Pass/Fail/Not checked evidence. A successful build or server startup is not product acceptance.
