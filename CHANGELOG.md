@@ -8,6 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Evidence-based task lifecycle with fixed statuses, allowed transitions, dependency handling, independent review, acceptance evidence, blocker records, and interruption recovery.
 - Canonical project documentation layout under `docs/project/` with fixed project brief, plan, task tracker, decision log, architecture, and validation records.
 - Canonical Next.js application folder architecture with consistent route, component, feature, server, shared-library, test, and documentation ownership.
 - Personal development standards defining the owner's opinionated cross-domain engineering preferences.
