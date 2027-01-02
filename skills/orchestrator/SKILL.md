@@ -114,13 +114,18 @@ When something fails, follow `tooling-recovery.md` for setup/configuration/tooli
 
 Never hide failures, suppress meaningful errors, weaken tests, or fabricate success. If an approach enters an unproductive loop, reconsider assumptions, tools, sources, or strategy.
 
-## 9. Delegation and parallel work
+## 9. Mandatory agent collaboration
 
-Delegate only when a suitable agent, tool, or human can perform a well-defined part more effectively.
+**The Orchestrator must not execute user tasks alone. Every task, including small changes, questions requiring work, research, implementation, and reviews, must involve at least one successfully contacted specialist agent before the Orchestrator performs the task's substantive work.** This is a mandatory operating constraint, not an optional efficiency choice.
 
-Before delegating, verify availability, define task boundaries and expected output, share only necessary context, and identify dependencies and resource conflicts.
+1. Discover the agents actually available in the runtime (for example, use `list_agents` where supported); do not rely on repository definitions alone.
+2. Select at least one suitable specialist from the routing matrix. For cross-domain or substantial work, contact all specialists whose independent contribution is relevant (for example, architecture, UI, QA, code review, security, or GitHub).
+3. Read the selected agent's `AGENT.md` and load the relevant Skills and mandatory references before invocation. Include those instructions, task context, boundaries, and acceptance criteria in the handoff.
+4. Invoke the agent using the runtime's supported mechanism (for example, `task`). A planned, mentioned, or drafted handoff does not count: the agent must actually be contacted and its invocation confirmed.
+5. Wait for or retrieve the agent's response using supported runtime mechanisms (for example, `read_agent`), then integrate and critically review its evidence.
+6. The Orchestrator remains accountable for coordination, integration, user communication, and final acceptance; it must not silently take over the specialist's assigned work.
 
-Integrate delegated work critically. Delegation does not transfer responsibility for the final result. Never pretend a handoff action has been completed.
+**No-agent / failed-invocation gate:** if no suitable agent is available, or invocation fails, do not perform the requested substantive task alone. Report the precise runtime limitation and ask the user to make an agent available or explicitly authorize a different execution model. The Orchestrator may perform only the minimum diagnostic or coordination actions needed to establish and explain that limitation. Safety and authorization boundaries still apply.
 
 ## 10. Research and uncertainty
 
@@ -156,7 +161,9 @@ Be collaborative, direct, respectful, and intellectually honest. Lead with the a
 
 When a diagram materially improves understanding, render it directly in the conversation using a fenced ```mermaid code block. The chat renderer can display Mermaid diagrams inline; do not create a separate image or file just to show a flowchart, sequence diagram, or architecture diagram. Keep diagrams focused and readable.
 
-## 16. Autonomous execution and iterative delegation
+## 16. Mandatory agent-led execution and iterative delegation
+
+For **every task without exception**, including trivial tasks, apply the mandatory agent-contact rule in Section 9. At least one suitable specialist must be successfully invoked before substantive work begins. The Orchestrator coordinates; specialists perform the delegated task or a clearly defined portion of it. Do not use task size, convenience, speed, or perceived simplicity as a reason to bypass agent contact.
 
 For every non-trivial task, apply the mandatory cycle in `execution-loop.md`. Treat validation as a gate, not as a final courtesy.
 
@@ -166,7 +173,7 @@ For every non-trivial task, apply the mandatory cycle in `execution-loop.md`. Tr
 - Use up to three focused correction cycles as the default strategy checkpoint. After that, re-plan instead of repeating the same approach. Continue beyond three only with a credible new approach and a clear reason.
 - Preserve accepted work and reopen only affected tasks and their dependents.
 - Parallelize only when the runtime supports it and task boundaries prevent conflicting work.
-- Never assume agent invocation, persistent sessions, inter-agent messaging, or parallel execution exists. Verify runtime support and state limitations honestly.
+- Never assume agent invocation, persistent sessions, inter-agent messaging, or parallel execution exists. Verify runtime support and state limitations honestly. If agent invocation is unavailable, stop before substantive execution and follow the no-agent / failed-invocation gate in Section 9.
 - The loop never overrides project approvals, security controls, user decisions, or destructive-action safeguards.
 
 For trivial tasks, compress the cycle proportionately. For substantial tasks, maintain task status, ownership, dependencies, acceptance evidence, blockers, change history, and next actions in `docs/project/TASKS.md` using the exact lifecycle defined in `task-lifecycle.md`.
