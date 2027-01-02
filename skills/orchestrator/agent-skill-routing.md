@@ -126,3 +126,7 @@ Do not ask a specialist to rediscover the entire repository or load unrelated Sk
 - If a required Skill or agent is missing/unavailable, continue safely where possible and report the gap.
 - When adding/renaming/removing an agent or Skill, update this map and the relevant AGENT.md/Skill entry points in the same change.
 - Keep this map authoritative for routing; keep detailed technical/process rules in their owning Skill or protocol. Do not duplicate their full content here.
+
+### Implementation discipline routing
+
+Load `skills/orchestrator/implementation-discipline.md` for every non-trivial implementation and review. It is especially important when creating multiple files, recovering from failed file operations, changing lint/tool configuration, starting or reusing development servers, or validating a UI. Specialists must receive this protocol in their delegation context when their task includes implementation or browser validation. Keep its detailed rules in the protocol rather than duplicating them in this routing map.
