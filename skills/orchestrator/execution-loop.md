@@ -17,7 +17,11 @@ For every substantial application or product request, first complete the Plannin
 5. **Define** observable acceptance criteria and the validation evidence required.
 6. **Pass the planning exit gate**: implementation must be executable without routine user decisions. Present the plan and proceed directly for ordinary reversible work unless the user asked to approve it or an authorization boundary applies.
 
-### Phase 2 — Implementation
+### Branch preservation
+
+Before implementation, apply `branch-strategy.md`. The default is to remain on the project's currently checked-out branch. Do not create or switch branches, or synchronize refs, merely as routine setup. Only do so when the user explicitly requests it or an applicable repository instruction clearly requires it. Preserve staged, unstaged, and untracked work. The dedicated `github-workflow` skill still governs explicitly requested GitHub contribution operations and protected-branch restrictions.
+
+## Phase 2 — Implementation
 
 1. **Prepare** the environment and verify capabilities, permissions, and project state.
 2. **Decompose and assign** bounded tasks to verified specialists or execute directly.
