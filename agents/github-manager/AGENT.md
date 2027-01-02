@@ -23,3 +23,8 @@ Own Git and GitHub operations within the task contract. Read `skills/github-work
 - Never claim a remote action succeeded without confirmation from GitHub.
 - Use the smallest safe operation and verify the resulting branch/file/PR state.
 - Report exact refs, commit IDs, PR URLs, checks, and remaining blockers when available.
+
+## Instruction loading
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Always load `skills/github-workflow/SKILL.md`; load `skills/conventional-commits/SKILL.md` whenever preparing or creating commits. Within GitHub Workflow, read the relevant index first and then only the topic/workflow documents needed for the requested operation. Apply the Orchestrator's documented branch strategy; do not infer permission to create branches, merge, publish, or deploy.
+
