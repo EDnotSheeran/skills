@@ -8,6 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Adaptive execution-efficiency protocol covering proportional planning, infrastructure selection, incremental validation, retry strategy, observable time/effort tracking, and adaptive checkpoints without hard deadlines or quality shortcuts.
 - Mandatory product quality gates for standards/architecture compliance, complete functional journeys, visual product acceptance, independent review, evidence integrity, and failure recovery.
 - Adaptive Git branch strategy for the Orchestrator, including repository-state inspection, criteria for creating or reusing branches, protection of existing work, and recording the decision in project planning.
 - Practical UX principles guide covering 20 UX and Gestalt principles, contextual application, trade-offs, interface examples, and a review checklist for the web design skill.
@@ -21,6 +22,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Added efficiency guidance across Orchestrator, planning, execution, and acceptance so simple tasks avoid unnecessary infrastructure, redundant checks, excessive ceremony, and repeated debugging while preserving mandatory quality standards.
 - Strengthened Orchestrator, QA Engineer, UI Designer, and Code Reviewer responsibilities to detect standards drift, weak functional coverage, visual composition defects, repository hygiene issues, and unsupported completion claims.
 - Added explicit web-project checks for Biome, meaningful Storybook configuration, canonical Next.js structure, justified dependencies, and exclusion of local databases/generated artifacts from Git.
 - Made branch selection a mandatory planning decision for substantial work, with the strategy recorded alongside project decisions and milestones.
