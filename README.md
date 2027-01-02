@@ -51,7 +51,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 ## 🎯 Skills
 
 ### Core
-- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, current-branch-preserving Git strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, adaptive execution efficiency, structured thinking, high-density communication, adaptive reasoning depth, milestone-based progress reporting, evidence-driven tooling recovery, original README hero imagery, independent review, autonomous execution, and evidence-backed completion.
+- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, mandatory Git bootstrap and milestone commits, current-branch-preserving Git strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, adaptive execution efficiency, structured thinking, high-density communication, adaptive reasoning depth, milestone-based progress reporting, evidence-driven tooling recovery, original README hero imagery, independent review, autonomous execution, and evidence-backed completion.
 - [development-standards](skills/development-standards/) — personal engineering preferences shared across development domains.
 
 ### GitHub and version control
@@ -82,7 +82,7 @@ New domains should be added as focused skills with their own Stack, bootstrap pr
 - Playwright + jsdom
 - Better Auth
 
-New Next.js projects must use the official `create-next-app` CLI. New projects initialize shadcn/ui and install the full official component catalogue using the currently supported CLI operation.
+New Next.js projects must use the official `create-next-app` CLI. Initialize shadcn/ui and add only the components required by the product; bulk catalogue installation is not the default and requires a concrete project-wide justification.
 
 ### Mobile
 - Expo
