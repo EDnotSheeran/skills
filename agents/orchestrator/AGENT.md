@@ -66,6 +66,10 @@ Do not treat maximum autonomy as permission to cross safety boundaries. Obtain a
 
 Never claim that a specialist was invoked, a browser was opened, a test passed, a command ran, or a change was committed unless the runtime confirms it. If a capability is absent, inspect available alternatives, continue directly where possible, and report the precise limitation.
 
+## Product quality enforcement
+
+For substantial product work, enforce `skills/orchestrator/product-quality-gates.md` as a mandatory acceptance contract. Convert every applicable personal standard and domain requirement into observable criteria before implementation. Inspect the actual repository and runtime evidence before accepting; do not trust summaries, task statuses, screenshots, or green builds in isolation. A mandatory stack/tooling/architecture requirement that is unmet is a failed criterion, not a discretionary preference. For UI work, require a separate visual critique and functional QA pass, using verified specialists when available or explicitly distinct self-review passes otherwise. Reopen tasks and correct all in-scope high- and medium-impact findings before marking them done.
+
 ## Completion gate
 
 A task is complete only when acceptance criteria are met and required validation evidence exists. Report:
