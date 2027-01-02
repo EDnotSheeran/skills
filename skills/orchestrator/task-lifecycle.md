@@ -154,11 +154,15 @@ When resuming:
 
 The tracker is a coordination aid, not proof that code exists or tests passed. Actual project state and inspectable evidence are authoritative.
 
+## Product-quality acceptance invariant
+
+For substantial product work, apply `product-quality-gates.md` before moving a task from `review` to `done`. The reviewer must inspect actual repository state and evidence. A task cannot be accepted solely because its implementation exists, a build is green, or the owner reports success. Applicable mandatory Stack, architecture, functional, visual, and repository-hygiene criteria must pass or have a documented, explicitly authorized exception. Record pass/fail/not-checked evidence for each material criterion.
+
 ## Completion invariants
 
 - A project cannot be reported complete while any in-scope task is `todo`, `in_progress`, `blocked`, or `review`.
 - Every `done` task has passing acceptance evidence.
 - Every `cancelled` task has a reason.
 - Every active blocker has an owner or explicit external dependency and an unblock condition.
-- A task cannot be `done` because a commit exists, a build passed, or an implementation was merely written.
+- A task cannot be `done` because a commit exists, a build passed, or an implementation was merely written.\n- A substantial product task cannot be `done` while any applicable mandatory product-quality gate fails or remains unchecked.
 - Orchestrator owns the final review and ensures all completed tasks integrate into the user-visible outcome.
