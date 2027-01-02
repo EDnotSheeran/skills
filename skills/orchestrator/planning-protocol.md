@@ -15,7 +15,7 @@ Keep the phases distinct. Do not repeatedly reopen planning for routine implemen
 
 ## Proportional planning and solution sizing
 
-Before detailed planning, classify the task as small, medium, or large using scope, uncertainty, risk, and integration needs. Use the smallest process that safely fits. Small changes do not require the full project-documentation set, multiple specialists, or elaborate architecture unless existing project governance requires them. For a new application, distinguish product requirements from optional infrastructure: do not add authentication, a database, background services, or complex state management without a concrete need. Apply the user's approved Stack and mandatory new-project standards, but do not activate every available technology when it has no role. Record important setup/complexity decisions and keep the plan focused on user outcomes. See `execution-efficiency.md`.
+Before detailed planning, classify the task as small, medium, or large using scope, uncertainty, risk, and integration needs. Use the smallest process that safely fits. Small changes do not require the full project-documentation set, multiple specialists, or elaborate architecture unless existing project governance requires them. For a new application, distinguish product requirements from optional infrastructure: do not add authentication, a database, background services, or complex state management without a concrete need. Apply the user's approved Stack and mandatory new-project standards, but do not activate every available technology when it has no role. Record important setup/complexity decisions and keep the plan focused on user outcomes. See `execution-efficiency.md` and `tooling-recovery.md`.
 
 ## Phase 1: Planning
 
@@ -84,6 +84,8 @@ For a new Next.js application, use the fixed source layout in `skills/web-develo
 For every new substantial project, include an original, project-specific README hero image as a deliverable. Define its visual concept and relationship to the product identity during planning, but create the asset after the visual direction is sufficiently established during implementation. Prefer a designed product visual over a raw screenshot. Include the expected asset location and README placement in the plan. Apply the requirements in `project-artifacts.md` and the relevant domain skill. For existing projects, refresh the hero only when the README or product identity is materially redesigned.
 
 ### 8. Produce a decision-complete plan
+
+Include explicit decisions for persistence/infrastructure and the intended validation of Biome, Storybook, unit/component tests, and Playwright. Do not add Prisma/database/authentication to a local single-user product unless its requirements justify server-side or shared persistence. Include the scaffold, tooling, vertical-slice, feature, and acceptance gates from `tooling-recovery.md`.
 
 Before implementation, prepare a concise plan containing:
 - Product summary and target user/outcome.
