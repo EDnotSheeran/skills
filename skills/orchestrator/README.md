@@ -7,7 +7,8 @@ The Orchestrator owns end-to-end outcomes: it plans proportionately, executes au
 ## Contents
 - `SKILL.md`: operating principles and autonomy model.
 - `planning-protocol.md`: two-phase workflow, decision-complete planning gate, and autonomous implementation contract.
-- `project-artifacts.md`: fixed project documentation files, responsibilities, and lifecycle rules.
+- `project-artifacts.md`: fixed project documentation files and responsibilities.
+- `task-lifecycle.md`: canonical task statuses, transitions, dependencies, evidence, and resumption rules.
 - `execution-loop.md`: mandatory implementation, review, correction, and completion gates.
 - `delegation-protocol.md`: specialist task contracts and integration.
 - `agent-quality-contract.md`: universal quality and evidence requirements.
