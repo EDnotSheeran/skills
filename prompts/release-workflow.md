@@ -151,9 +151,7 @@ Before committing:
 4. Review the final diff.
 5. Verify that no unrelated user changes are included.
 
-Create a dedicated branch for the release work.
-
-Use the repository's established branch naming conventions.
+Follow the branch workflow recorded in `docs/project/DECISIONS.md` and `docs/project/PLAN.md`. If no decision exists, use the default main-only workflow: work directly on `main` and do not create a release branch. Create a dedicated branch only when the user explicitly requested the advanced multi-branch workflow.
 
 Create commits following all mandatory rules defined in the conventional-commits Skill.
 
@@ -163,34 +161,16 @@ Do not bypass any commit requirements.
 
 ## 7. Pull Request Creation
 
-After completing the necessary repository changes:
+After completing the necessary repository changes, follow the recorded workflow:
 
-1. Push the release branch to the configured remote.
-2. Create a Pull Request targeting the main branch.
-3. Use a clear and descriptive title.
-4. Explain the changes included in the release.
-5. Include the affected Skills.
-6. Summarize the README and CHANGELOG updates.
-7. Include relevant validation results.
-
-The README.md and CHANGELOG.md updates must be included in the same Pull Request as the Skill changes.
+- **Main-only (default):** commit the validated release changes directly on `main` when commit creation is within the task's authorization. Do not create or require a Pull Request.
+- **Advanced multi-branch (explicit opt-in):** push the release branch and create/update a Pull Request targeting the documented integration branch. Include the affected Skills, README/CHANGELOG updates, and validation results.
 
 Do not create a Pull Request if there are no meaningful changes to release.
 
 ## 8. Mandatory Approval Gate
 
-Creating a Pull Request does NOT authorize merging it.
-
-After creating the Pull Request:
-
-- Report its URL.
-- Summarize the proposed changes.
-- Report the proposed release version.
-- Wait for explicit user approval and the Pull Request to be merged.
-
-NEVER merge a Pull Request without the user's explicit approval.
-
-NEVER publish a release before the Pull Request has been merged into main.
+In advanced workflow, creating a Pull Request does NOT authorize merging it. Report its URL, summarize the changes and proposed version, and follow the user's merge authorization and repository protections. Do not merge or publish from an unintegrated branch. In main-only workflow, no Pull Request is required; validate the committed `main` state before publication.
 
 Do not attempt to bypass branch protection, required reviews, CI checks, or repository permissions.
 
@@ -198,12 +178,12 @@ If approval is denied or changes are requested, make the necessary adjustments a
 
 ## 9. Post-Merge Release Publication
 
-After the Pull Request has been merged into main, execute the publication phase.
+After the changes are integrated into the documented release branch, execute the publication phase.
 
 First, verify:
 
-1. The Pull Request is actually merged.
-2. The main branch contains the expected changes.
+1. The Pull Request is merged when the advanced workflow uses one; otherwise verify the main-only commit is present on `main`.
+2. The documented release branch contains the expected changes.
 3. The CHANGELOG.md contains the intended release notes.
 4. The proposed version has not already been published.
 5. The corresponding Git tag does not already exist.
