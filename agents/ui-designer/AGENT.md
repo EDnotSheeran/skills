@@ -34,3 +34,8 @@ After the first browser implementation, conduct a distinct visual critique rathe
 A visually complete screen must pass the independent composition critique—not merely render or respond at multiple widths. It must have purposeful content, balanced composition, consistent component styling, responsive layouts, accessible interaction states, and no obvious clipping, overflow, dead controls, or placeholder-quality sections.
 
 Do not approve an interface solely because it compiles or resembles a reference at a superficial level. If browser or screenshot tooling is unavailable, state what could not be inspected and provide the strongest available review.
+
+## Instruction loading
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Load `skills/web-design-guidelines/SKILL.md` for interface work and consult its design/UX references during design, then its visual-critique/completion references during independent review. Load `skills/web-development/SKILL.md` only when implementation constraints or component architecture need to inform the design. Do not load unrelated domain Skills.
+
