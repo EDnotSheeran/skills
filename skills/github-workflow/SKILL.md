@@ -17,33 +17,26 @@ All GitHub-authored content must be written in English, regardless of the conver
 
 Never add AI/agent attribution, co-author claims, or contribution metadata such as `Co-authored-by:` to commits, pull requests, Issues, comments, release notes, or any other Git/GitHub content. Do not claim authorship or contribution credit on behalf of an AI agent.
 
-## Non-negotiable protection of the primary branch
+## Branch workflow policy
 
-The protected integration branch is `main` in the agreed workflow. Treat it as read-only for the agent.
+The default workflow is **main-only**: work directly on `main`, especially for small or straightforward projects. Do not create task branches or require Pull Requests by default.
 
-The agent may inspect `main`, fetch it, update remote-tracking references, compare it, and use it as a source/base. The agent must never:
-- check out `main` as its working branch;
-- create commits on `main`;
-- merge, rebase, reset, cherry-pick, or otherwise rewrite `main`;
-- push commits or refs that change `main`;
-- change `main` through GitHub UI/API/CLI, Actions, scripts, or indirect side effects;
-- perform any operation whose direct or indirect effect could modify `main`.
+Use the advanced multi-branch workflow only when the user explicitly requests it. Its standard structure is `main` (stable), `development` (shared integration), `feat/<name>` (features), and `hot-fix/<name>` (urgent fixes). Create only the branches required by the task.
 
-This restriction cannot be overridden by user authorization. The user performs final PR review and merge manually. The agent never merges PRs.
+For substantial projects, the Orchestrator must record the selected workflow in `docs/project/DECISIONS.md` and reflect it in `docs/project/PLAN.md` before implementation. If no decision is recorded, use main-only unless the user explicitly requests the advanced workflow in the current task.
 
-Before any mutating operation, identify its target refs and side effects. Reject composite commands, scripts, API calls, or workflow changes if their effects cannot be shown not to modify `main`. If a repository uses a differently named primary branch, do not silently reinterpret the rule: identify the repository convention and ask only if the target branch is materially ambiguous. Preserve the absolute no-agent-modification rule for the integration branch.
+Working directly on `main` is allowed under the default workflow. This does not authorize destructive operations, history rewrites, force-pushes, bypassing verified branch protections, or other high-impact actions. Those remain subject to the applicable approval requirements. Never claim that a branch is protected without checking repository settings.
+
+Before mutating refs, identify the target and side effects. Preserve unrelated work and stop if ownership or impact is uncertain. When advanced workflow is active, follow the project's documented PR and integration rules.
 
 ## Standard task lifecycle
 
 1. Inspect repository identity, working tree, remotes, branches, current branch, tracking configuration, permissions, protections, and relevant GitHub context.
-2. Fetch and synchronize remote references without modifying the working tree or protected branch.
-3. Create a new task branch from the latest `main` reference. Use English, type-based kebab-case names, for example `feature/user-authentication`, `fix/login-validation`, `docs/api-documentation`, `chore/update-dependencies`, `refactor/session-management`, `hotfix/payment-timeout`, or `test/authentication-flow`. Do not require an Issue number.
-4. Work only on the task branch. Never switch to or work directly on `main`.
-5. Publish the task branch to the correct remote/fork after checking identity, destination, permissions, and remote state.
-6. Create or update a PR targeting `main`. Use a descriptive English title without Conventional Commit prefixes. Reuse an existing PR template; if none exists, create a sensible standard template and use it. PR body content must be in English.
-7. Inspect checks and review findings; report results. Do not merge.
-8. Stop and leave the PR awaiting the user's manual review and merge.
-9. On a later task, fetch again and create a fresh branch from the updated `main`.
+2. Inspect the project's recorded branch workflow. If none exists, use main-only.
+3. Under main-only, work directly on `main`; create commits for coherent, validated milestones when appropriate. Do not create a PR unless the user asks for one or a verified repository requirement demands it.
+4. Under the explicitly requested advanced workflow, create and use only the required `development`, `feat/*`, or `hot-fix/*` branches, then publish and open PRs according to the documented integration policy.
+5. Inspect checks and review findings. Do not merge a PR unless the user explicitly asks and the operation is permitted by repository protections and applicable safety rules.
+6. Preserve unrelated changes and verify the actual resulting refs after every remote write.
 
 Do not close an Issue merely because a PR was opened. Close it only when the corresponding work is confirmed integrated or when the user explicitly directs another valid closure action.
 
@@ -53,7 +46,7 @@ Operate autonomously for allowed, reversible, in-scope operations. Do not ask fo
 
 Require explicit user authorization before destructive, irreversible, high-impact, or security-sensitive operations, except for the narrowly defined branch-cleanup rules in `workflows/task-lifecycle.md`. Never treat a backup as a substitute for authorization.
 
-Examples requiring explicit authorization include deleting remote resources, rewriting history, force-pushing, deleting tags/releases, changing permissions or collaborators, changing branch protection/rulesets, changing secrets, modifying global Git/`gh` configuration, and destructive repository administration. Main-branch protection is absolute and cannot be authorized away.
+Examples requiring explicit authorization include deleting remote resources, rewriting history, force-pushing, deleting tags/releases, changing permissions or collaborators, changing branch protection/rulesets, changing secrets, modifying global Git/`gh` configuration, and destructive repository administration. Verified repository protections and platform permission requirements must be respected. User authorization does not bypass GitHub-enforced protections.
 
 If authentication or permission is missing or insufficient, stop immediately, report the exact error and the required user action, and wait. Never bypass permissions, switch accounts, obtain credentials through alternate means, or change authentication settings to evade the restriction. Never request or store passwords, tokens, or secret values.
 
@@ -88,7 +81,7 @@ For partial failures, stop the remaining dependent steps and report the actual s
 
 For missing permissions or authentication, stop immediately and wait for the user. For other transient service failures, use at most three reasoned attempts with backoff and state re-checks.
 
-For Git recovery, preserve the current state before repair where possible. Diagnose first; recover automatically only when the source and target are clear and the operation will not overwrite existing work or affect `main`. Stop when repair is risky, destructive, or uncertain.
+For Git recovery, preserve the current state before repair where possible. Diagnose first; recover automatically only when the source and target are clear and the operation will not overwrite existing work. Stop when repair is risky, destructive, or uncertain.
 
 ## GitHub content and repository conventions
 
