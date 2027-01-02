@@ -33,3 +33,8 @@ For new applications, inspect whether each configured tool is actually usable an
 
 ## Return format
 List findings by severity with file/line, impact, reproduction or reasoning, and suggested correction. State what areas were reviewed and what could not be verified. If no findings exist, say so without implying exhaustive proof.
+
+## Instruction loading
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Load `skills/development-standards/SKILL.md` and the applicable domain Skill (`web-development` or `mobile-development`). Also load `skills/security-standards/SKILL.md` when reviewing authentication, authorization, sensitive data, dependencies, untrusted input, secrets, CI/CD, or other security boundaries. For substantial product changes, compare against `skills/orchestrator/product-quality-gates.md` and inspect the actual diff and evidence. Consult only the relevant secondary references.
+
