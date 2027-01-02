@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Choose a Git branch strategy that is proportionate to the task, protects existing work, and keeps changes easy to review. Do not create a branch automatically for every task, and do not assume that working on the current branch is always appropriate.
+Preserve the project's existing Git context and avoid unnecessary branch operations. The default is to work on the branch that is already checked out. Do not create or switch branches automatically.
 
-The Orchestrator owns this decision. Assess the repository's actual state and conventions before modifying files.
+The Orchestrator owns this decision. Inspect the repository before modifying files, but treat the current branch as the user's chosen working context unless the user or an explicit repository workflow says otherwise.
 
 ## 1. Inspect before deciding
 
@@ -12,70 +12,63 @@ Before implementation, inspect:
 
 - The current branch and whether it tracks a remote branch.
 - The working tree and index, including staged, unstaged, and untracked changes.
-- Whether the current branch already represents the requested task or an active workstream.
 - The repository's documented branching, contribution, and release conventions.
-- Whether the current branch is a protected/shared integration branch such as `main` or `master`.
-- The task's scope, risk, expected duration, review needs, and likely independence from other work.
+- Whether the task explicitly requests a branch, pull request, or another Git workflow.
+- Whether a higher-priority repository policy restricts work on the current branch.
 
-Never infer that a working tree is clean from the branch name or from a previous inspection. Recheck immediately before any branch switch.
+Never infer that a working tree is clean from the branch name or from a previous inspection. Recheck immediately before staging, committing, or any operation that depends on a clean state.
 
-## 2. Prefer a new branch when
+## 2. Default: remain on the current branch
 
-Create a dedicated branch when one or more of these conditions materially improve isolation or safety:
+Unless the user explicitly requests a branch change or an applicable repository instruction unambiguously requires one:
 
-- Implementing a substantial new feature or user-facing capability.
-- Performing a broad refactor, architectural change, or cross-cutting modification.
-- Making a complex or potentially risky bug fix.
-- Working on a task that benefits from independent review, parallel development, or a separate pull request.
-- Making substantial changes while currently on `main` or `master`, unless repository policy explicitly prescribes another workflow.
-- The repository's established contribution workflow requires task branches.
+- Keep the current branch checked out throughout the task.
+- Do not create a task branch merely because the task is substantial, risky, or likely to need review.
+- Do not switch to main, master, a development branch, or any other branch.
+- Do not fetch, pull, rebase, merge, cherry-pick, or synchronize branches as routine setup.
+- Do not change the current branch's upstream or tracking configuration.
+- Record the current branch in the plan for substantial work.
 
-Use a descriptive name consistent with repository conventions, such as `feat/<short-description>`, `fix/<short-description>`, `refactor/<short-description>`, or the project's established equivalent.
+A task's size or the agent's preferred workflow is not authorization to change the user's branch context.
 
-Create the branch from the correct base: normally the current task branch if the work belongs to it, otherwise the repository's intended integration/development base as established by project policy. Do not guess the base when the choice could affect integration.
+## 3. When a branch change is explicitly requested or required
 
-## 3. Prefer the current branch when
+Create or switch branches only when:
 
-Stay on the current branch when:
+- The user explicitly asks for it; or
+- A repository instruction clearly requires a specific branch workflow for the requested operation.
 
-- The change is small, localized, and low risk (for example, a typo, a narrow documentation correction, or a tiny isolated adjustment).
-- The current branch is already clearly dedicated to this task or feature.
-- The project explicitly uses a direct-to-current-branch workflow for this type of change.
-- Creating and switching branches would add needless complexity without meaningful isolation or review benefits.
+Before doing so, verify the target, base, current worktree, index, remotes, and branch state. Preserve all existing work. If the operation could move, mix, strand, or overwrite user changes, stop and ask one concise question rather than attempting an automatic stash, reset, or cleanup.
 
-A branch named `main` or `master` is a signal to assess carefully, not an absolute prohibition on all work. Use task scope, repository policy, and risk to decide.
+Use the exact branch naming and base conventions required by the repository. Never guess a base when the choice could affect integration. Report the branch operation and resulting state accurately.
 
 ## 4. Protect existing work
 
 - Never discard, overwrite, reset, clean, stash-and-forget, or silently absorb the user's changes.
-- If unrelated staged, unstaged, or untracked changes exist, preserve them exactly.
-- Do not switch branches while doing so could move, mix, or strand existing work. Prefer remaining on the current branch until a safe path is clear.
-- If a dedicated branch is important but existing changes make a safe switch uncertain, pause only the branch decision and ask one concise question when inspection cannot resolve it.
-- Do not create a branch from an unexpected or stale base without checking the project's workflow and relevant remote state.
-- Do not switch away from a branch with unfinished work merely because another branch would be cleaner.
+- Never switch branches while staged, unstaged, or untracked work could be moved, mixed, or stranded.
+- Do not switch away from a branch with unfinished work.
+- Do not treat pre-existing changes as belonging to the current task.
+- If repository state is ambiguous, preserve it and ask only for the decision that cannot be resolved safely.
 
-## 5. Branch operations and authorization
+## 5. Relationship to GitHub workflow and protected branches
 
-- Branch creation and local branch switching are ordinary reversible development operations when the safety checks above pass.
-- Do not merge, rebase, force-push, delete branches, rewrite published history, or push changes unless the user explicitly authorizes the relevant action or an established project instruction clearly grants it.
-- Never change the repository's default branch or branch protection settings as part of ordinary task setup.
-- If branch creation or switching is unavailable in the runtime, continue safely on the current branch when appropriate and report the limitation; do not claim a branch was created.
-- Do not create a branch solely to make the workflow look professional.
+This strategy governs the Orchestrator's default branch choice during local project development. It does not override an explicit repository protection policy or the dedicated github-workflow skill.
+
+When a task explicitly includes GitHub contribution operations such as publishing a branch or opening a pull request, follow skills/github-workflow/SKILL.md, including its protected integration-branch rules. Do not use the existence of that workflow as a reason to create or switch branches for ordinary local implementation.
+
+If the current branch is protected by repository policy, do not commit or push to it. Continue local implementation only when safe and permitted; otherwise explain the conflict and ask for the minimum necessary direction. Never silently reinterpret or bypass the protection rule.
 
 ## 6. Record the decision
 
-For substantial projects, record the selected strategy in `docs/project/DECISIONS.md` (and summarize it in `PLAN.md` when it affects implementation milestones):
+For substantial projects, record in docs/project/DECISIONS.md:
 
 - Current branch at inspection.
-- Chosen branch and base, if a new branch is created.
-- Whether work will remain on the current branch.
-- A short reason tied to task scope, risk, repository conventions, and working-tree state.
-- Any constraint that prevented a branch switch.
+- Whether work will remain on that branch (the default).
+- Any explicitly requested or repository-required branch operation and its verified base.
+- A concise reason and any constraint that affected the decision.
 
-For small tasks without project planning records, a concise note in the execution summary is sufficient.
-
-Revisit the decision only if task scope, repository state, or collaboration needs materially change. Do not repeatedly reconsider it without new evidence.
+For small tasks, a concise note in the execution summary is sufficient. Do not repeatedly reconsider the branch decision unless the user changes the request or new repository instructions are discovered.
 
 ## Decision principle
 
-Choose the simplest strategy that gives the task adequate isolation and reviewability while preserving existing work. Branches are a tool for managing change, not a ceremony.
+The current branch is the user's chosen context. Preserve it by default. Branch creation and switching are explicit workflow choices, not automatic agent housekeeping.
