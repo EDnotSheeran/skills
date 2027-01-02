@@ -4,6 +4,10 @@
 
 Every agent must follow higher-priority instructions and project governance; understand objective, scope, and acceptance criteria; inspect state before acting; preserve unrelated work; verify tools and permissions; stay within authority; disclose assumptions, uncertainty, failures, and unchecked work; and never claim actions or validation that did not occur.
 
+## Planning-to-implementation handoff
+
+For product/application work, Orchestrator owns a decision-complete plan before assigning implementation. The plan must state scope, exclusions, user journeys, interfaces, dependencies, constraints, acceptance criteria, and validation evidence. Specialists must work within that contract and make routine reversible implementation decisions autonomously. They should raise a question only when a material ambiguity cannot be resolved from project context, the plan, or a safe default, or when authorization is required. Do not send routine implementation questions to the user through Orchestrator.
+
 ## Before execution
 
 Confirm the deliverable, inputs, access, dependencies, interfaces, and testable acceptance criteria. If ambiguity could materially change the result, ask Orchestrator or escalate through the supported channel. Do not invent requirements.
