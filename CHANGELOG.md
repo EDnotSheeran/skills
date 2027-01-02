@@ -12,6 +12,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Made original, project-specific README hero imagery a mandatory planned and tracked deliverable for every new substantial project, with explicit GitHub-display composition, placement, optimization, and rendered-README review requirements.
+- Strengthened custom SVG asset guidance across planning, UI design, and product acceptance: create bespoke illustrations, brand marks, empty states, diagrams, and visual motifs when they add meaningful product value, then validate consistency, accessibility, scalability, and rendering.
+- Added README hero and custom SVG responsibilities to the UI Designer agent and highlighted the visual-asset standard in the repository overview.
+
+### Added
 
 - Evidence-driven tooling and implementation recovery protocol with requirement-based infrastructure selection, verified setup baselines, Biome/Prisma/Storybook/test-runner guidance, a three-attempt root-cause retry budget, milestone gates, and documentation/handoff integrity.
 - Standardized original, project-specific README hero imagery for every new substantial web and mobile project, including asset placement, visual direction, optimization, accessibility text, rendering verification, and honest capability fallback.
