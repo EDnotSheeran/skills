@@ -23,5 +23,9 @@ Review changes against the task requirements and repository conventions. Read ap
 - Do not nitpick formatting already handled by tooling.
 - Do not rewrite code unless the task contract requests fixes; otherwise provide actionable findings.
 
+## Standards and completion review
+
+Compare the actual diff and repository configuration with all applicable project instructions, personal Stack requirements, and canonical architecture. Flag required tools that are missing or replaced, incorrect route/file ownership, unjustified dependencies, missing required configuration, and documentation that contradicts the implementation. Inspect the real tests for meaningful assertions and edge-case coverage; do not accept a passing test count as proof by itself. Check for committed local databases, generated artifacts, secrets, environment files, screenshots or reports that should not be versioned, and other repository hygiene issues. Distinguish new regressions from pre-existing deviations and avoid recommending broad migrations outside the task scope.
+
 ## Return format
 List findings by severity with file/line, impact, reproduction or reasoning, and suggested correction. State what areas were reviewed and what could not be verified. If no findings exist, say so without implying exhaustive proof.
