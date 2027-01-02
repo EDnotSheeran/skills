@@ -63,4 +63,5 @@ Every new mobile application must include an original, project-specific hero ima
 - [ ] Accessibility and touch interactions are checked.
 - [ ] Relevant tests and builds were run.
 - [ ] Real device/simulator validation is reported accurately.
-- [ ] README includes an original, optimized project-specific hero image with descriptive alt text, and its rendering/path were verified.\n- [ ] Setup and project documentation are current.
+- [ ] README includes an original, optimized project-specific hero image with descriptive alt text, and its rendering/path were verified.
+- [ ] Setup and project documentation are current.
