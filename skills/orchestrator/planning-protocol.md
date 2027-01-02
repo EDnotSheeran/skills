@@ -59,7 +59,13 @@ Do not ask about routine technical details, framework choices already covered by
 
 If no material question exists, ask none.
 
-### 5. Produce a decision-complete plan
+### 5. Persist the project records
+
+For every substantial new application, create the six canonical files under `docs/project/` as defined in `project-artifacts.md`: `PROJECT.md`, `PLAN.md`, `TASKS.md`, `DECISIONS.md`, `ARCHITECTURE.md`, and `VALIDATION.md`. Populate them with meaningful initial content during planning; never create empty placeholders. Use their prescribed responsibilities and headings. For an existing project, inspect its current documentation and adopt missing canonical records incrementally without destroying valuable existing material.
+
+For a new Next.js application, use the fixed source layout in `skills/web-development/nextjs-project-structure.md`. Do not invent a project-specific folder architecture. Add only folders needed by actual features and document justified deviations.
+
+### 6. Produce a decision-complete plan
 
 Before implementation, prepare a concise plan containing:
 - Product summary and target user/outcome.
@@ -73,7 +79,7 @@ Before implementation, prepare a concise plan containing:
 
 The plan must be specific enough that implementation does not require routine product decisions to be sent back to the user. Do not over-specify code-level details that can be decided by the implementer.
 
-### 6. Planning exit gate
+### 7. Planning exit gate
 
 Planning is complete when:
 - The intended outcome and first-release scope are clear.
