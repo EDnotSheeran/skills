@@ -1,8 +1,14 @@
 # Delegation Protocol
 
+## Mandatory delegation invariant
+
+Every user task must involve at least one suitable specialist agent, including small, simple, research, implementation, and review tasks. The Orchestrator coordinates and retains final accountability; it must not perform the task's substantive work alone. Choose the smallest appropriate delegation for trivial work and multiple distinct specialists when the task spans domains.
+
 ## Capability verification
 
-Before delegating, verify that the agent/tool exists in the current runtime, can be invoked through an available mechanism, has required access, and supports the expected return or continuation model. A repository agent file is not proof of runtime invocability. Never fabricate delegation or agent output. If invocation is unavailable, do the work directly when capable, use another verified capability, or state the limitation.
+Before substantive execution, discover available agents in the current runtime and verify that at least one suitable agent exists, can be invoked through a supported mechanism, has required access, and supports the expected return or continuation model. A repository agent file is not proof of runtime invocability. Read the selected agent definition and required Skills, then actually invoke the agent and confirm the handoff. Never fabricate delegation, agent contact, or agent output.
+
+If no suitable agent is invocable or invocation fails, pause substantive work. Report the precise limitation and ask the user to restore agent availability or explicitly authorize a different execution model. Do not use direct execution as an automatic fallback.
 
 ## Ownership
 
