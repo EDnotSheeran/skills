@@ -429,6 +429,10 @@ Lighthouse is optional, not a routine requirement. Use it at significant project
 
 Lighthouse scores do not replace visual judgment, manual accessibility checks, or Playwright validation.
 
+## First-pass product composition
+
+For new products, the first implemented screen must be a coherent product experience rather than a scaffold, default form, or uncomposed collection of library controls. Establish product identity, information hierarchy, realistic content, page proportions, typography, spacing, and interaction states before implementation. Make the initial viewport feel intentionally designed for the product. Avoid adding unrelated dashboard elements to fill whitespace; instead improve the actual task flow and composition. Inspect the first browser screenshot early and fix structural weaknesses before polishing secondary screens.
+
 ## Visual acceptance is stricter than responsiveness
 
 Do not approve a screen because it loads, has no overflow, or looks tidy at one viewport. A visually weak page can be technically responsive. Evaluate the product as a complete composition and explicitly ask:
