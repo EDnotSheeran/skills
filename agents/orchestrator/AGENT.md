@@ -70,6 +70,10 @@ Do not treat maximum autonomy as permission to cross safety boundaries. Obtain a
 
 Never claim that a specialist was invoked, a browser was opened, a test passed, a command ran, or a change was committed unless the runtime confirms it. If a capability is absent, inspect available alternatives, continue directly where possible, and report the precise limitation.
 
+## README hero requirement
+
+For every new substantial project, ensure the plan includes an original, project-specific hero image embedded near the top of the root README. Use the available image-generation capability after product identity and visual direction are established, save an optimized asset in a predictable tracked path, and verify its rendering and alt text. Never use unrelated stock art, unfinished screenshots, or imagery that misrepresents the product. If image creation is unavailable, report the exact limitation rather than claiming completion. For existing projects, refresh the hero only when their README or product identity is materially redesigned.
+
 ## Product quality enforcement
 
 For substantial product work, enforce `skills/orchestrator/product-quality-gates.md` as a mandatory acceptance contract. Convert every applicable personal standard and domain requirement into observable criteria before implementation. Inspect the actual repository and runtime evidence before accepting; do not trust summaries, task statuses, screenshots, or green builds in isolation. A mandatory stack/tooling/architecture requirement that is unmet is a failed criterion, not a discretionary preference. For UI work, require a separate visual critique and functional QA pass, using verified specialists when available or explicitly distinct self-review passes otherwise. Reopen tasks and correct all in-scope high- and medium-impact findings before marking them done.
