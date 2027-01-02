@@ -110,6 +110,10 @@ Before accepting a new or enhanced web project, inspect the actual repository ag
 
 Inspect `.gitignore` and the complete Git diff for local databases (SQLite files and journals), generated build/test output, screenshots, traces, coverage, local environment files, secrets, and machine-specific artifacts. Keep migrations and seed fixtures where appropriate, but never commit a live local database or private user data. Ensure tests use isolated disposable data and cannot delete or mutate the user's real database.
 
+## README hero image
+
+Every new web application must include an original, project-specific hero image in the root README. Create it with the available image-generation capability after establishing the product identity and visual direction. Save it under `public/images/readme-hero.webp` (or a clearly justified equivalent asset path), optimize it for GitHub display, and embed it near the top of README.md below the title/introduction. The image should communicate the real product, feel intentionally art-directed, and remain legible and attractive at README display size. Do not use a generic stock image, unrelated abstract art, or a raw screenshot of an unfinished interface. Never depict functionality that the application does not provide. Add concise descriptive alt text and verify the image path and README rendering. If image generation is unavailable, use another available image-creation capability; if none exists, report the blocker instead of fabricating an asset or silently omitting the requirement.
+
 ## Definition of done
 - [ ] Actual repository configuration and structure were checked against the personal Stack and canonical architecture.\n- [ ] No live local database, secret, environment file, or machine-specific generated artifact is committed.\n- [ ] Project was bootstrapped with create-next-app if it was a new project.
 - [ ] Biome is the only linter/formatter; ESLint and Prettier are absent from new-project configuration.
@@ -124,5 +128,5 @@ Inspect `.gitignore` and the complete Git diff for local databases (SQLite files
 - [ ] Responsive and accessible behavior is checked.
 - [ ] Relevant lint, typecheck, tests, Playwright checks, and production build were run.
 - [ ] Visual work was inspected in a real browser and defects were corrected.
-- [ ] README and relevant documentation are current.
+- [ ] README includes an original, optimized project-specific hero image with descriptive alt text, and its rendering/path were verified.\n- [ ] README and relevant documentation are current.
 - [ ] Final report distinguishes passed, failed, and unrun checks.
