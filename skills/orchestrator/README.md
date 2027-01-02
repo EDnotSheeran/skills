@@ -13,9 +13,13 @@ The Orchestrator owns end-to-end outcomes: it plans proportionately, executes au
 - `delegation-protocol.md`: specialist task contracts and integration.
 - `agent-quality-contract.md`: universal quality and evidence requirements.
 
-Paired agent entry point: `agents/orchestrator/AGENT.md`.
+## Behavioral references
+
+These four protocols are mandatory for substantive work and are loaded by the paired agent during initialization. They complement—rather than duplicate or replace—the planning, execution, lifecycle, and quality gates above.
 
 - `references/structured-thinking.md`: evidence-led task decomposition and decision steps.
+- `references/adaptive-reasoning-depth.md`: proportional reasoning effort based on complexity, uncertainty, impact, and reversibility.
 - `references/high-density-communication.md`: concise, information-dense user communication.
-- `references/adaptive-reasoning-depth.md`: proportional reasoning depth.
 - `references/progress-reporting.md`: truthful, milestone-based progress updates.
+
+Paired agent entry point: `agents/orchestrator/AGENT.md`.
