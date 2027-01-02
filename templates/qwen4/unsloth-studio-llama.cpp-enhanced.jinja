@@ -1,0 +1,156 @@
+{#-
+  Experimental Qwen4 / llama.cpp chat-template candidate.
+  Validate against the exact GGUF's embedded template before use.
+  The generation tag is a llama.cpp-compatible extension.
+  Text media markers below do not replace processor-side media payload handling.
+-#}
+{%- macro render_content(content) -%}
+  {%- if content is string -%}
+    {{- content -}}
+  {%- elif content is iterable and content is not mapping -%}
+    {%- for item in content -%}
+      {%- if item is string -%}
+        {{- item -}}
+      {%- elif item.get('type') == 'text' -%}
+        {{- item.get('text', '') | default('', true) -}}
+      {%- elif item.get('type') in ('image', 'image_url') -%}
+        {{- '<|vision_start|><|image_pad|><|vision_end|>' -}}
+      {%- elif item.get('type') in ('video', 'video_url') -%}
+        {{- '<|vision_start|><|video_pad|><|vision_end|>' -}}
+      {%- elif item.get('type') in ('audio', 'audio_url') -%}
+        {{- '<|audio_start|><|audio_pad|><|audio_end|>' -}}
+      {%- else -%}
+        {{- raise_exception('Unsupported content part: ' ~ item.get('type')) -}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elif content is not none -%}
+    {{- content | tojson -}}
+  {%- endif -%}
+{%- endmacro -%}
+{%- macro render_reasoning(value) -%}
+  {%- if value is string -%}
+    {{- value -}}
+  {%- elif value is iterable and value is not mapping -%}
+    {%- for item in value -%}
+      {%- if item is string -%}
+        {{- item -}}
+      {%- elif item.get('type') in (none, 'text') -%}
+        {{- item.get('text', '') | default('', true) -}}
+      {%- else -%}
+        {{- item | tojson -}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elif value is not none -%}
+    {{- value | tojson -}}
+  {%- endif -%}
+{%- endmacro -%}
+{%- macro render_tools(tools) -%}
+  {{- '# Tools\n\nUse the available functions when they materially help.\n<tools>\n' -}}
+  {%- for tool in tools -%}
+    {%- if tool is not mapping -%}
+      {{- raise_exception('Tool schema must be an object.') -}}
+    {%- elif tool.get('type') == 'function' and 'function' in tool -%}
+      {{- tool | tojson -}}
+    {%- elif 'function' in tool -%}
+      {{- ({'type': 'function', 'function': tool['function']}) | tojson -}}
+    {%- else -%}
+      {{- ({'type': 'function', 'function': tool}) | tojson -}}
+    {%- endif -%}
+    {{- '\n' -}}
+  {%- endfor -%}
+  {{- '</tools>\nUse the model's expected tool-call protocol. Do not invent tool names or arguments.' -}}
+{%- endmacro -%}
+{%- macro render_tool_calls(calls) -%}
+  {%- for call in calls -%}
+    {%- if call.function is mapping -%}
+      {%- set name = call.function.get('name', '') -%}
+      {%- set args = call.function.get('arguments') -%}
+    {%- else -%}
+      {%- set name = call.get('name', '') -%}
+      {%- set args = call.get('arguments') -%}
+    {%- endif -%}
+    {{- '<tool_call>\n<function=' ~ name ~ '>\n' -}}
+    {%- if args is mapping -%}
+      {%- for key, value in args | items -%}
+        {{- '<parameter=' ~ (key if key is string else key | tojson) ~ '>\n' -}}
+        {{- value if value is string else value | tojson -}}
+        {{- '\n</parameter>\n' -}}
+      {%- endfor -%}
+    {%- elif args is not none and (args is not string or (args | trim) != '') -%}
+      {{- raise_exception('Tool arguments must be an object or empty.') -}}
+    {%- endif -%}
+    {{- '</function>\n</tool_call>' -}}
+  {%- endfor -%}
+{%- endmacro -%}
+{%- set enable_thinking = enable_thinking | default(none) -%}
+{%- set reasoning_effort = reasoning_effort | default(none) -%}
+{%- if reasoning_effort == 'none' -%}
+  {%- set reasoning_effort = 'off' -%}
+{%- endif -%}
+{%- if reasoning_effort is not none and reasoning_effort not in ('minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'off') -%}
+  {{- raise_exception('Unsupported reasoning_effort: ' ~ reasoning_effort) -}}
+{%- endif -%}
+{%- if enable_thinking is none -%}
+  {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}
+{%- elif enable_thinking -%}
+  {%- if reasoning_effort == 'off' -%}
+    {{- raise_exception('Conflicting thinking settings.') -}}
+  {%- endif -%}
+  {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}
+{%- else -%}
+  {%- if reasoning_effort is not none and reasoning_effort != 'off' -%}
+    {{- raise_exception('Conflicting thinking settings.') -}}
+  {%- endif -%}
+  {%- set effort = 'off' -%}
+{%- endif -%}
+{%- set preserve_thinking = preserve_thinking | default(true) -%}
+{%- if preserve_thinking is not boolean -%}
+  {{- raise_exception('preserve_thinking must be boolean.') -}}
+{%- endif -%}
+{{- '<|im_start|>system\nReasoning effort is set to ' ~ effort ~ '.' -}}
+{%- if tools -%}
+  {{- '\n\n' ~ render_tools(tools) -}}
+{%- endif -%}
+{{- '<|im_end|>\n' -}}
+{%- set state = namespace(last_user=-1) -%}
+{%- if not preserve_thinking -%}
+  {%- for message in messages -%}
+    {%- if message.get('role') == 'user' -%}
+      {%- set state.last_user = loop.index0 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- for message in messages -%}
+  {%- set role = 'system' if message.get('role') == 'developer' else message.get('role') -%}
+  {%- if role in ('system', 'user') -%}
+    {{- '<|im_start|>' ~ role ~ '\n' ~ render_content(message.get('content')) ~ '<|im_end|>\n' -}}
+  {%- elif role == 'assistant' -%}
+    {%- set reasoning = '' -%}
+    {%- if effort != 'off' and (preserve_thinking or loop.index0 >= state.last_user) -%}
+      {%- if 'reasoning_content' in message -%}
+        {%- set reasoning = render_reasoning(message['reasoning_content']) | trim -%}
+      {%- elif 'reasoning' in message -%}
+        {%- set reasoning = render_reasoning(message['reasoning']) | trim -%}
+      {%- endif -%}
+    {%- endif -%}
+    {{- '<|im_start|>assistant\n' -}}
+    {%- generation -%}
+      {{- '<think>' ~ reasoning ~ '</think>' ~ (render_content(message.get('content')) | trim) -}}
+      {%- if message.get('tool_calls') -%}
+        {{- render_tool_calls(message['tool_calls']) -}}
+      {%- endif -%}
+      {{- '<|im_end|>' -}}
+    {%- endgeneration -%}
+    {{- '\n' -}}
+  {%- elif role == 'tool' -%}
+    {{- '<|im_start|>tool\n' ~ render_content(message.get('content')) ~ '\n<|im_end|>\n' -}}
+  {%- else -%}
+    {{- raise_exception('Unsupported message role: ' ~ role) -}}
+  {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+  {{- '<|im_start|>assistant\n<think>' -}}
+  {%- if effort == 'off' -%}
+    {{- '</think>' -}}
+  {%- endif -%}
+{%- endif -%}
