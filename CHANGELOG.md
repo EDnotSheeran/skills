@@ -8,6 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Evidence-driven tooling and implementation recovery protocol with requirement-based infrastructure selection, verified setup baselines, Biome/Prisma/Storybook/test-runner guidance, a three-attempt root-cause retry budget, milestone gates, and documentation/handoff integrity.
 - Standardized original, project-specific README hero imagery for every new substantial web and mobile project, including asset placement, visual direction, optimization, accessibility text, rendering verification, and honest capability fallback.
 - Adaptive execution-efficiency protocol covering proportional planning, infrastructure selection, incremental validation, retry strategy, observable time/effort tracking, and adaptive checkpoints without hard deadlines or quality shortcuts.
 - Mandatory product quality gates for standards/architecture compliance, complete functional journeys, visual product acceptance, independent review, evidence integrity, and failure recovery.
@@ -23,6 +24,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Made Prisma, database, and authentication adoption conditional on actual product requirements rather than blindly activating the full toolbox.
+- Strengthened new-project gates to verify usable Storybook configuration, meaningful product stories, real automated journey coverage, product-specific README content, and populated canonical project records.
+- Added first-pass product composition requirements so new UI work does not stop at a plain scaffold or default component assembly.
 - Added the README hero image requirement to project planning, project artifacts, web/mobile development standards, and product acceptance review.
 - Added efficiency guidance across Orchestrator, planning, execution, and acceptance so simple tasks avoid unnecessary infrastructure, redundant checks, excessive ceremony, and repeated debugging while preserving mandatory quality standards.
 - Strengthened Orchestrator, QA Engineer, UI Designer, and Code Reviewer responsibilities to detect standards drift, weak functional coverage, visual composition defects, repository hygiene issues, and unsupported completion claims.
