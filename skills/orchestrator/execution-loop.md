@@ -33,6 +33,10 @@ Do not ask routine follow-up questions during Implementation. Reopen Planning on
 
 Compress the cycle for trivial tasks, but do not omit validation when correctness matters. Reopen only the affected task and dependent tasks, not the entire milestone.
 
+## Efficiency checkpoints
+
+Apply `execution-efficiency.md` throughout implementation. Classify task complexity and keep planning, infrastructure, delegation, documentation, and validation proportionate. Prefer a thin end-to-end slice, targeted checks after changes, and broader checks at meaningful integration/final milestones. Batch independent reads and safe operations; do not duplicate setup or repeat expensive checks without a relevant change. After three unsuccessful focused attempts on one issue, reassess the approach. For medium/large work, record observable elapsed-time and major effort contributors in existing project records; estimates are diagnostic, not deadlines. Never skip mandatory quality gates to meet an estimate.
+
 ## Task lifecycle and tracking
 
 Every substantial project must track work in `docs/project/TASKS.md` using the exact statuses, transition gates, task fields, dependency rules, and completion invariants in `task-lifecycle.md`. Do not invent alternative status names or transition rules.
