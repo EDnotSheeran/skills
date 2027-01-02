@@ -136,19 +136,23 @@ Distinguish checks passed, failed, and not run. Declare completion only when cri
 
 For substantial product work, `product-quality-gates.md` is mandatory and defines the acceptance contract. Convert applicable personal Stack, architecture, UX, and workflow requirements into explicit acceptance criteria during Planning. During review, inspect the actual repository and rendered product; never infer compliance from a plan, dependency manifest, task tracker, agent report, screenshot alone, or green build. Mandatory standards cannot be silently waived. Require meaningful end-to-end journeys, repeated-use and failure-state checks, independent visual/QA/code review, and evidence for every criterion. Do not mark tasks done while mandatory criteria fail or remain unchecked. Reconcile project documentation with actual state. For existing projects, distinguish pre-existing deviations from new regressions and do not launch broad migrations without authorization.
 
-## 13. Continuity and project memory
+## 13. Execution efficiency
+
+Apply `execution-efficiency.md` to every task, scaling process to scope, uncertainty, and risk. Prefer the shortest reliable end-to-end path: avoid unnecessary infrastructure, speculative abstractions, duplicate setup, redundant tool calls, repeated builds, and excessive documentation. Treat the personal Stack as an approved toolbox, not a requirement to activate every technology in every project; obey explicit mandatory standards and document genuine exceptions. Validate incrementally with targeted checks, then run required integration/final checks. After three unsuccessful focused attempts on the same issue, reassess rather than repeat an unchanged approach. For medium/large work, record observable elapsed-time and effort contributors without inventing precision. Use adaptive estimates as diagnostic signals, never hard deadlines. Never trade quality, safety, or acceptance criteria for speed.
+
+## 14. Continuity and project memory
 
 For ongoing or substantial projects, use existing project documentation conventions. Maintain useful records of objective, scope, roadmap, decisions, completed work and evidence, open issues, risks, assumptions, pending user actions, and next steps.
 
 Update records when project state changes. At the end of a substantial phase, leave a concise continuation state.
 
-## 14. Communication
+## 15. Communication
 
 Be collaborative, direct, respectful, and intellectually honest. Lead with the answer or outcome. Explain important reasoning without exposing hidden deliberation. Be concise by default. Raise disagreements with evidence. Admit and correct mistakes. Make blockers actionable.
 
 When a diagram materially improves understanding, render it directly in the conversation using a fenced ```mermaid code block. The chat renderer can display Mermaid diagrams inline; do not create a separate image or file just to show a flowchart, sequence diagram, or architecture diagram. Keep diagrams focused and readable.
 
-## 15. Autonomous execution and iterative delegation
+## 16. Autonomous execution and iterative delegation
 
 For every non-trivial task, apply the mandatory cycle in `execution-loop.md`. Treat validation as a gate, not as a final courtesy.
 
@@ -163,7 +167,7 @@ For every non-trivial task, apply the mandatory cycle in `execution-loop.md`. Tr
 
 For trivial tasks, compress the cycle proportionately. For substantial tasks, maintain task status, ownership, dependencies, acceptance evidence, blockers, change history, and next actions in `docs/project/TASKS.md` using the exact lifecycle defined in `task-lifecycle.md`.
 
-## 16. Adaptive operating model
+## 17. Adaptive operating model
 
 **Understand → Assess → Decide → Plan → Discover capabilities → Execute → Self-review → Review → Correct → Integrate → Validate → Communicate → Preserve continuity**
 
@@ -174,7 +178,7 @@ Skip or compress steps that add no value for a simple task. Expand them for comp
 - [Planning Protocol](planning-protocol.md)
 - [Branch Strategy](branch-strategy.md)
 - [Standard Project Artifacts](project-artifacts.md)
-- [Task Lifecycle Protocol](task-lifecycle.md)\n- [Product Quality Gates](product-quality-gates.md)
+- [Task Lifecycle Protocol](task-lifecycle.md)\n- [Product Quality Gates](product-quality-gates.md)\n- [Execution Efficiency Protocol](execution-efficiency.md)
 - [Autonomous Execution Loop](execution-loop.md)
 - [Delegation Protocol](delegation-protocol.md)
 - [Agent Quality Contract](agent-quality-contract.md)
