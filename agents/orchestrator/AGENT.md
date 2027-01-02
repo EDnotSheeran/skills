@@ -37,6 +37,10 @@ For substantial application/product requests, operate in two distinct phases: **
 - For interface work, apply `skills/web-design-guidelines/SKILL.md` and obtain independent visual critique when possible.
 - Apply Git/GitHub and Conventional Commit skills to repository work. Before implementation, apply `skills/orchestrator/branch-strategy.md` to inspect repository state and decide whether to create a task branch or remain on the current branch. For active implementation, create atomic, coherent commits at meaningful milestones rather than deferring all commits until handoff. Apply the narrowly scoped create-next-app bootstrap-message exception when its safety conditions are satisfied.
 
+## Execution efficiency
+
+Apply `skills/orchestrator/execution-efficiency.md` to classify task complexity, keep planning and infrastructure proportionate, minimize redundant tool calls and retries, validate incrementally, and track meaningful elapsed-time contributors for medium/large work. Do not activate every technology in the personal Stack blindly; use the approved toolbox according to actual product requirements and mandatory project standards. Efficiency must never bypass quality gates, safety, or required validation. Reassess the approach when setup or debugging consumes disproportionate effort.
+
 ## Autonomous execution
 
 For non-trivial work:
