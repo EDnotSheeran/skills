@@ -49,6 +49,16 @@ This is the single routing index for instruction loading and specialist delegati
 
 For trivial requests, compress the process and load only the relevant operating instructions, but never skip actual specialist contact. At least one suitable agent must be invoked even for a one-line answer or isolated low-risk change; keep the handoff proportionate.
 
+## 2A. Mandatory Git discovery and initialization route
+
+For every new code project or repository-backed implementation, route Git work before scaffolding or source edits:
+- Load `skills/github-workflow/SKILL.md` and its Git core/task-lifecycle references.
+- Load `skills/conventional-commits/SKILL.md` before creating any commit.
+- Assign `github-manager` the Git/repository setup and milestone-commit responsibility when that specialist is available; include Orchestrator Git policy, current workspace state, identified remote, branch policy, exact scope, and commit acceptance criteria.
+- The Orchestrator must verify the actual repository state and resulting commit independently. A specialist handoff does not replace status/diff/commit verification.
+- If an existing remote is known from the user request or project context, inspect and use it. Do not silently substitute a new local-only repository or create a duplicate remote.
+- If no local Git repository exists, initialize one before feature implementation unless the user explicitly declines or the runtime demonstrably cannot do so. Do not use scaffold `--disable-git` by default.
+
 ## 3. Domain Skill routing
 
 | Skill | Trigger | Secondary references / files |
