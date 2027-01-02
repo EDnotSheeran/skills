@@ -33,6 +33,18 @@ Do not ask routine follow-up questions during Implementation. Reopen Planning on
 
 Compress the cycle for trivial tasks, but do not omit validation when correctness matters. Reopen only the affected task and dependent tasks, not the entire milestone.
 
+## Task lifecycle and tracking
+
+Every substantial project must track work in `docs/project/TASKS.md` using the exact statuses, transition gates, task fields, dependency rules, and completion invariants in `task-lifecycle.md`. Do not invent alternative status names or transition rules.
+
+- Create stable task IDs during Planning and assign one accountable owner to each task.
+- Make acceptance criteria observable and specify the validation method before implementation begins.
+- Move a task to `in_progress` only when execution actually starts; use `blocked` only with a recorded blocker and unblock condition.
+- Move work to `review` only after implementation, owner self-review, and required checks are complete with evidence.
+- Only Orchestrator or an explicitly assigned reviewer may mark a task `done`, after independently verifying the criteria and evidence.
+- Record meaningful transitions, blockers, revisions, and next actions. Reconcile the tracker with actual repository state after interruptions.
+- Never declare the project complete while an in-scope task remains open or blocked. Cancelled tasks require a recorded scope-removal/supersession reason.
+
 ## Task contract
 
 Each delegated task must state, proportionately:
@@ -86,7 +98,7 @@ Parallelize only independent tasks and only when runtime support is verified. De
 
 ## Progress, resumption, and blockers
 
-Use the existing project tracking system for substantial work. Record task ID, owner, status, dependencies, criteria, attempts, changed resources, validation evidence, and next action. Preserve accepted work when a later task fails.
+Use the existing project tracking system for substantial work. Record task ID, owner, status, dependencies, criteria, attempts, changed resources, validation evidence, and next action in the canonical `TASKS.md` format. Apply `task-lifecycle.md` and reconcile every status against actual code and test evidence. Preserve accepted work when a later task fails.
 
 After interruption, reconstruct actual state from authoritative sources such as repository status, diffs, tests, Issues, PRs, and task records. Notes are useful but not conclusive. Resume without duplicating completed operations.
 
