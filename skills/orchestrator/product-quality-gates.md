@@ -1,0 +1,90 @@
+# Product Quality Gates
+
+## Purpose
+
+Prevent a technically running application from being mistaken for a complete, high-quality product. These gates apply to substantial product work and are enforced by Orchestrator before a task or project is accepted.
+
+## 1. Standards and architecture compliance
+
+Before implementation, turn applicable personal Stack, project instructions, architecture, and domain-skill requirements into explicit acceptance criteria.
+
+At review, inspect the actual repository—not only plans or summaries—and verify:
+- Required technologies and versions are present and used appropriately.
+- Prohibited or superseded tools have not been introduced.
+- Required tooling is configured and usable, not merely listed as dependencies.
+- Canonical file and folder ownership is respected.
+- New routes, components, schemas, and server modules are placed correctly.
+- Dependencies are justified by actual imports/use; remove accidental, duplicate, or unused dependencies.
+- Existing project conventions are preserved unless a deviation is justified and approved.
+
+A mandatory standard that is unmet is a failed criterion. Do not silently waive it because the application appears to work. For an existing project, distinguish a pre-existing deviation from a regression introduced by the task; do not perform a broad migration without authorization. Record justified deviations in DECISIONS.md and ARCHITECTURE.md.
+
+## 2. Functional acceptance
+
+Test complete user journeys, not just isolated components or successful API responses.
+
+For every important flow, verify:
+- Initial, loading, empty, populated, success, error, disabled, and validation states where relevant.
+- Repeated use: create more than one item, edit repeatedly, cancel, retry after failure, and navigate away/back where applicable.
+- Data persistence and consistency after reload or a fresh session.
+- Boundary and invalid inputs, including whitespace-only values, missing fields, malformed payloads, and unexpected identifiers.
+- Correct feedback and recovery when network, storage, or server operations fail.
+- Keyboard operation, focus behavior, and confirmation for destructive actions.
+- Client and server validation agree; never rely solely on disabled UI controls.
+
+Tests must assert observable outcomes and meaningful behavior. A test that only checks a button exists or that a route returns 200 is not sufficient for a user journey.
+
+## 3. Visual product acceptance
+
+A UI is not accepted merely because it renders, is responsive, or uses the expected component library.
+
+Review the real browser rendering against the visual plan and web-design-guidelines:
+- Clear product identity and visual hierarchy.
+- Balanced page composition, content width, proportions, alignment, and density.
+- Intentional whitespace; no accidental large voids or tiny clusters of content.
+- Consistent typography, spacing, surfaces, borders, radii, and component behavior.
+- Primary task and actions are immediately understandable.
+- Realistic content and complete states; no placeholder-quality sections.
+- Responsive composition rather than simply shrinking desktop elements.
+- Accessible contrast, visible focus, semantics, and interaction affordances.
+
+Inspect a screenshot of the full initial viewport at the primary desktop size and representative tablet/mobile sizes. Compare screenshots to the visual plan and identify concrete mismatches. Fix all reproducible high- and medium-impact issues, then capture and inspect the corrected result. Do not add decorative content solely to fill space.
+
+## 4. Independent review
+
+For substantial work, keep implementation and acceptance review distinct.
+- UI Designer reviews visual quality and composition.
+- QA Engineer reviews user journeys, edge cases, responsive behavior, and evidence.
+- Code Reviewer inspects the actual diff for correctness, security, architecture, and regressions.
+- Orchestrator reconciles findings and owns final acceptance.
+
+Invoke specialists only when the runtime actually supports it. Otherwise perform clearly separated reviewer passes yourself and report that they were not independent-agent reviews.
+
+Reviewers must challenge completion claims and inspect evidence directly. A green build, passing narrow test suite, screenshot, or agent report cannot independently prove product completeness.
+
+## 5. Evidence and status integrity
+
+For each acceptance criterion, record one of: **pass**, **fail**, or **not checked**, with a command, test, screenshot, code location, or reproducible manual observation.
+- Never infer a check passed from configuration or source code alone.
+- Never mark a task done while a mandatory criterion is failed or not checked.
+- Do not change tests, disable lint rules, suppress errors, or weaken requirements merely to obtain green checks.
+- If a tool is unavailable, report the limitation and use the strongest valid alternative.
+- Keep PLAN.md, TASKS.md, DECISIONS.md, ARCHITECTURE.md, and VALIDATION.md consistent with actual repository state.
+- A final report must distinguish verified results from assumptions and unverified claims.
+
+## 6. Recovery from repeated failures
+
+After a failed command or test, capture the exact error and inspect current state before retrying. Form a root-cause hypothesis and test the smallest useful change. After three unsuccessful focused attempts on the same issue, stop and reassess the strategy, dependencies, environment, and task decomposition. Do not repeat an unchanged approach or accumulate speculative fixes.
+
+## Final acceptance rule
+
+The Orchestrator may accept delivery only when:
+1. Mandatory standards and architecture criteria pass or have an explicitly authorized, documented exception.
+2. Critical user journeys and relevant edge cases pass.
+3. Visual review passes for UI work.
+4. Independent review findings are resolved or explicitly accepted as non-blocking.
+5. Required automated checks actually ran and evidence is recorded.
+6. Documentation and task status match the actual delivered state.
+7. No unresolved high-impact defect or hidden blocker remains.
+
+If any mandatory gate fails, return the task to implementation/review with the exact unmet criterion, evidence, expected correction, and checks to rerun.
