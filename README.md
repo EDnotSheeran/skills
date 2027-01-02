@@ -50,7 +50,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 ## 🎯 Skills
 
 ### Core
-- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, adaptive Git branch strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, adaptive execution efficiency, original README hero imagery, independent review, autonomous execution, and evidence-backed completion.
+- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, adaptive Git branch strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, adaptive execution efficiency, evidence-driven tooling recovery, original README hero imagery, independent review, autonomous execution, and evidence-backed completion.
 - [development-standards](skills/development-standards/) — personal engineering preferences shared across development domains.
 
 ### GitHub and version control
@@ -58,7 +58,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 - [conventional-commits](skills/conventional-commits/) — commit format, atomic commits, and commit execution.
 
 ### Web development
-- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including a canonical application folder structure (`nextjs-project-structure.md`), Biome, Storybook, custom README hero imagery, live browser preview, and milestone-based Conventional Commits.
+- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including requirement-based infrastructure selection, bounded tooling recovery, a canonical application folder structure (`nextjs-project-structure.md`), Biome, Storybook, custom README hero imagery, live browser preview, and milestone-based Conventional Commits.
 - [web-design-guidelines](skills/web-design-guidelines/) — design-first interface quality, 20 practical UX and Gestalt principles, responsive behavior, accessibility, and browser-based visual validation.
 
 ### Mobile development
