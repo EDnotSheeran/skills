@@ -206,7 +206,31 @@ Before staging or committing:
 4. Never include unrelated files or hunks in a commit.
 5. Stage only the exact files or hunks belonging to the current logical commit. Avoid broad staging commands such as `git add .` and `git add -A`.
 6. Do not use destructive commands such as `git reset --hard`, `git checkout --`, or `git clean`.
-7. Do not amend existing commits, rewrite history, bypass hooks, or force-push.
+7. Do not amend existing commits, rewrite history, bypass hooks, or force-push, **except for the narrowly scoped generated-bootstrap exception below**.
+
+### Generated create-next-app bootstrap commit exception
+
+A newly generated Next.js project may contain the default commit message `Initial commit from Create Next App`, which does not follow this repository's Conventional Commit standard.
+
+The Orchestrator may amend **only that exact generated bootstrap commit**, and only when every condition below is true:
+
+- The project was created by the agent during the current task.
+- The commit is the repository's initial commit and its subject is the known create-next-app default (verify with Git; do not infer from memory).
+- It contains only the generated scaffold and no user-authored or feature implementation changes.
+- No subsequent commits exist.
+- Nothing has been pushed, published, or shared with collaborators.
+- The working tree and index are clean, and no merge/rebase/cherry-pick/revert is active.
+- The agent can verify the exact commit and resulting history after the amend.
+
+Change only the commit message, preserving the original tree. Use a valid Conventional Commit header and a non-empty body, for example:
+
+```text
+chore(bootstrap): initialize Next.js application
+
+Create the initial application scaffold with the selected project configuration.
+```
+
+If any condition is not met, do not rewrite history. Leave the commit intact and create future commits using the required format. This exception never permits amending feature commits, rewriting shared history, or force-pushing.
 
 If the index already contains staged changes before this skill begins, do not commit them implicitly. If the requested changes cannot be isolated while preserving the original staging state and contents, stop before changing the index and explain the conflict. Do not try to "clean up" the staging area on the developer's behalf.
 
