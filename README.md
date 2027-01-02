@@ -46,6 +46,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 | [qa-engineer](agents/qa-engineer/) | Acceptance testing, regressions, responsive behavior, and validation evidence. |
 | [code-reviewer](agents/code-reviewer/) | Independent review of correctness, security, maintainability, and regression risk. |
 | [github-manager](agents/github-manager/) | Git, commits, branches, pull requests, issues, releases, and workflows. |
+| [security-reviewer](agents/security-reviewer/) | Threat modeling, dependency and supply-chain assessment, vulnerability review, and security remediation. |
 
 ## 🎯 Skills
 
