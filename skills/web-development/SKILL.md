@@ -1,6 +1,6 @@
 ---
 name: web-development
-description: Implements the user's standard web development workflow and mandatory Next.js, shadcn/ui, Tailwind CSS, Zod, Prisma, Playwright, jsdom, and Better Auth stack.
+description: Implements the user's standard web development workflow and mandatory Next.js, TypeScript, shadcn/ui, Tailwind CSS, Biome, Storybook, Zod, Prisma, Playwright, jsdom, and Better Auth stack.
 ---
 
 # Web Development — Personal Stack
@@ -13,6 +13,8 @@ Build web applications using the user's preferred Stack and setup workflow. Thes
 - **Language:** TypeScript.
 - **UI components:** shadcn/ui.
 - **Styling:** Tailwind CSS.
+- **Linting and formatting:** Biome (single source of truth; do not add ESLint or Prettier).
+- **Component workshop and documentation:** Storybook.
 - **Validation:** Zod.
 - **ORM:** Prisma.
 - **Browser and end-to-end testing:** Playwright.
@@ -26,15 +28,42 @@ Do not add every technology blindly to a project where it has no role. The stack
 1. Inspect the current directory, package manager, Node.js version, and existing files. Never overwrite an existing project accidentally.
 2. Research current official Next.js and shadcn/ui initialization instructions if CLI flags or defaults may have changed.
 3. **Always bootstrap with the official `create-next-app` CLI. Never hand-create a Next.js project scaffold. Use `npx create-next-app@latest <project-name>` as the default npm command, with current supported options or the interactive setup as appropriate.**
-4. Use TypeScript, ESLint, Tailwind CSS, App Router, and the `@/*` import alias. Use a `src/` directory when it fits the project. Check current [create-next-app CLI options](https://nextjs.org/docs/app/api-reference/cli/create-next-app); do not blindly accept remembered defaults.
+4. Use TypeScript, **Biome**, Tailwind CSS, App Router, the `src/` directory, and the `@/*` import alias. Select Biome in the CLI (currently `--biome`) and never select or add ESLint. Check current [create-next-app CLI options](https://nextjs.org/docs/app/api-reference/cli/create-next-app); do not blindly accept remembered defaults.
 5. Initialize shadcn/ui using its official CLI and the current recommended Next.js setup.
 6. **At project bootstrap, initialize shadcn/ui with `npx shadcn@latest init`, then install the complete official shadcn/ui component catalogue using `npx shadcn@latest add --all` (or the equivalent command for the selected package manager).** The official CLI documents `--all` as adding every available component. Verify the command against the current [shadcn CLI documentation](https://ui.shadcn.com/docs/cli) before execution. Do not manually recreate the catalogue. If the CLI or registry no longer supports this operation, inspect the official supported alternative and document the exact coverage achieved.
-7. Install and configure Zod, Prisma, Playwright, jsdom, and Better Auth as appropriate to the project. Use current official setup docs and compatible versions. Do not guess deprecated initialization commands.
-8. Configure environment variables using a committed `.env.example`; never commit real secrets.
-9. Add useful scripts for development, linting, type checking, testing, and production build.
-10. Confirm the initial app runs and baseline checks pass before feature work.
+7. Initialize Storybook using `npm create storybook@latest` and choose the recommended Next.js + Vite framework unless existing custom Webpack/Babel requirements make it incompatible. Create stories for reusable and meaningful UI components; do not leave the installation as an unused shell.
+8. Install and configure Zod, Prisma, Playwright, jsdom, and Better Auth as appropriate to the project. Use current official setup docs and compatible versions. Do not guess deprecated initialization commands.
+9. Configure environment variables using a committed `.env.example`; never commit real secrets.
+10. Add useful scripts for development, Biome check/format, type checking, testing, Storybook, and production build.
+11. Confirm the initial app and Storybook run and baseline checks pass before feature work.
 
 Never claim all shadcn components were installed unless the CLI completed successfully and the installed files were inspected.
+
+## Git commits during implementation
+
+Create commits throughout development at coherent, meaningful milestones—not only at the end and not after every trivial edit.
+
+- Commit each independently complete vertical slice, feature, meaningful fix, or infrastructure milestone once its relevant checks pass.
+- Keep each commit atomic and focused; include the corresponding tests and documentation when they belong to that change.
+- Use the mandatory English Conventional Commit format, including a non-empty body, from `skills/conventional-commits/SKILL.md`.
+- Inspect the working tree and staged changes before every commit. Never include unrelated or user-owned changes.
+- Do not push unless the user explicitly asks.
+- Do not create commits that knowingly leave the project in a broken or incoherent state. If a work-in-progress checkpoint is necessary, explain its purpose and keep it internally consistent.
+- At handoff, ensure all intended work is committed and report hashes and any remaining uncommitted changes.
+
+## Live browser development
+
+For Next.js UI work, make the implementation observable while it is being built:
+
+1. Start the Next.js development server as soon as the initial application shell is ready.
+2. Open the integrated browser available in the user's IDE/runtime and navigate to the exact route currently being implemented.
+3. Keep that browser session and tab open throughout implementation. As routes or screens change, navigate the same tab to the relevant page rather than repeatedly closing and reopening browsers.
+4. Keep the development server running so Next.js Fast Refresh/hot reload updates the visible page as code changes.
+5. Use the live page for continuous visual inspection, interaction checks, and responsive validation—not only a final screenshot.
+6. At handoff, leave the preview open and the dev server running when the environment supports persistent sessions and the user can access them.
+7. If no controllable integrated browser or persistent server session is exposed, state that limitation accurately and use the available browser/Playwright alternative. Never claim the user could see live updates if that capability was unavailable.
+
+The browser is a shared feedback surface: prefer the page being actively developed, and keep it synchronized with the current implementation.
 
 ## Canonical project structure
 
@@ -77,6 +106,10 @@ Inspect package manifests, lockfiles, Next.js version, component registry/config
 
 ## Definition of done
 - [ ] Project was bootstrapped with create-next-app if it was a new project.
+- [ ] Biome is the only linter/formatter; ESLint and Prettier are absent from new-project configuration.
+- [ ] Storybook is installed, runs, and contains stories for meaningful reusable UI components.
+- [ ] Development commits were created at coherent milestones with valid Conventional Commit messages.
+- [ ] The integrated live preview was kept open during implementation when supported.
 - [ ] Stack decisions and any exceptions are documented.
 - [ ] shadcn/ui was initialized officially; full catalogue bootstrap was attempted and verified for new projects.
 - [ ] Required dependencies and configuration are compatible.
