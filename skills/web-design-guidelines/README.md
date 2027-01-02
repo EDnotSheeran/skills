@@ -12,13 +12,14 @@ This skill transforms AI-assisted frontend development from "make code work" to 
 - **The visual experience is the primary deliverable** — functionality supports that experience and connects to services later
 - **Don't equate compiling with finished** — successful delivery must be visually coherent, complete, accessible, and browser-verifiable
 
-## Three Companion Guides
+## Companion Guides
 
 These are mandatory, not optional inspiration:
 
 - `references/design-judgment.md` — recognize strong visual design, build judgment, avoid low-quality patterns
 - `references/visual-critique.md` — screenshot-based critique and refinement loops
 - `references/completion-awareness.md` — distinguish unfinished vs. complete-but-weak vs. complete-and-satisfactory; know when to stop
+- `references/ux-principles.md` — 20 practical UX and Gestalt principles, application examples, trade-offs, and a review checklist
 
 ## Key Capabilities
 
