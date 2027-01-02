@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Changed the Orchestrator's default Git behavior to preserve the currently checked-out project branch; branch creation, switching, and ref synchronization now require an explicit user request or a clearly applicable repository workflow.
+- Clarified that the dedicated GitHub workflow and protected integration-branch rules remain in force for explicitly requested GitHub contribution operations.
+
 All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
