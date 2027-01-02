@@ -104,6 +104,10 @@ After interruption, reconstruct actual state from authoritative sources such as 
 
 Separate blocked tasks from independent tasks and continue safe work that does not depend on the blocker. Escalate when permissions, user decisions, material ambiguity, unavailable dependencies, or consequential actions require intervention. A blocker report states evidence, impact, attempts, alternatives, decision needed, and next step. Silence is not approval.
 
+## Product-quality gate
+
+Before accepting substantial product work, apply `product-quality-gates.md`. Inspect actual standards compliance, full user journeys and edge cases, visual composition, repository hygiene, and independent review findings. A passing build or existing test suite is not sufficient evidence by itself. If mandatory criteria fail, return the task for correction and rerun the affected checks. Record only evidence-backed pass/fail/not-checked states.
+
 ## Completion gate
 
 A task or milestone is complete only when:
