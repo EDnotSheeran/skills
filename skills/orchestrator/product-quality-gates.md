@@ -34,7 +34,11 @@ For every important flow, verify:
 
 Tests must assert observable outcomes and meaningful behavior. A test that only checks a button exists or that a route returns 200 is not sufficient for a user journey.
 
-## 3. Visual product acceptance
+## 3. README hero asset acceptance
+
+Every new substantial project must include an original, project-specific hero image embedded near the top of its root README. Inspect the actual asset and README rendering. Verify that the image represents the real product and its visual identity, is polished and legible at GitHub display size, has concise descriptive alt text, uses an existing tracked path, and is reasonably optimized. Reject generic stock/decorative images, unfinished raw screenshots, and visuals that promise nonexistent functionality. If image generation was unavailable, require an honest report of the limitation and an appropriate next step; never accept a fabricated claim or unrelated placeholder. For an existing project, require a new or refreshed hero only when the README is substantially redesigned or product identity materially changes.
+
+## 4. Visual product acceptance
 
 A UI is not accepted merely because it renders, is responsive, or uses the expected component library.
 
@@ -50,7 +54,7 @@ Review the real browser rendering against the visual plan and web-design-guideli
 
 Inspect a screenshot of the full initial viewport at the primary desktop size and representative tablet/mobile sizes. Compare screenshots to the visual plan and identify concrete mismatches. Fix all reproducible high- and medium-impact issues, then capture and inspect the corrected result. Do not add decorative content solely to fill space.
 
-## 4. Independent review
+## 5. Independent review
 
 For substantial work, keep implementation and acceptance review distinct.
 - UI Designer reviews visual quality and composition.
@@ -62,7 +66,7 @@ Invoke specialists only when the runtime actually supports it. Otherwise perform
 
 Reviewers must challenge completion claims and inspect evidence directly. A green build, passing narrow test suite, screenshot, or agent report cannot independently prove product completeness.
 
-## 5. Evidence and status integrity
+## 6. Evidence and status integrity
 
 For each acceptance criterion, record one of: **pass**, **fail**, or **not checked**, with a command, test, screenshot, code location, or reproducible manual observation.
 - Never infer a check passed from configuration or source code alone.
@@ -72,11 +76,11 @@ For each acceptance criterion, record one of: **pass**, **fail**, or **not check
 - Keep PLAN.md, TASKS.md, DECISIONS.md, ARCHITECTURE.md, and VALIDATION.md consistent with actual repository state.
 - A final report must distinguish verified results from assumptions and unverified claims.
 
-## 6. Recovery from repeated failures
+## 7. Recovery from repeated failures
 
 After a failed command or test, capture the exact error and inspect current state before retrying. Form a root-cause hypothesis and test the smallest useful change. After three unsuccessful focused attempts on the same issue, stop and reassess the strategy, dependencies, environment, and task decomposition. Do not repeat an unchanged approach or accumulate speculative fixes.
 
-## Efficiency without quality erosion
+## 8. Efficiency without quality erosion
 
 A smaller scope or simpler architecture is preferable when it satisfies the same user outcome and acceptance criteria with less operational burden. Reviewers should flag unnecessary dependencies, services, abstractions, duplicate setup, redundant checks, and disproportionate documentation. However, do not waive mandatory standards, omit necessary edge cases, or reduce validation merely to improve elapsed time. For medium/large tasks, use observable execution-time evidence to identify avoidable rework and improve the next plan.
 
