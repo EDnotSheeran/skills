@@ -6,12 +6,14 @@ This is the single routing index for instruction loading and specialist delegati
 
 ## 1. Loading rules
 
+**Mandatory agent-contact invariant:** every user task must be routed to and actually invoke at least one suitable specialist agent before substantive execution. This applies even to small or apparently simple tasks. The Orchestrator owns coordination and final acceptance; it is not a substitute executor. If no suitable agent is invocable, stop and report the runtime blocker instead of doing the task alone.
+
 1. Read the entry agent definition, `agents/orchestrator/AGENT.md`, first.
 2. For substantive work, load `skills/orchestrator/SKILL.md` and the mandatory core protocols below.
 3. Inspect repository instructions and current project state. Project instructions take precedence where applicable, subject to higher-priority safety constraints.
 4. Classify the task (small, medium, substantial) and identify its domain(s).
 5. Load only the domain Skills and references required by the task. Do not load every Skill merely because it exists.
-6. Before delegation, verify the specialist is invocable in the current runtime. Then provide its AGENT.md, applicable Skills, project context, task contract, and acceptance criteria.
+6. For every task, verify at least one suitable specialist is invocable and invoke it before substantive execution. Read its AGENT.md and provide applicable Skills, project context, task contract, and acceptance criteria. A proposed or simulated handoff does not satisfy this requirement.
 7. Avoid duplicate reads within the same active task/session when the content is unchanged. If a file changes, reload it before relying on the new instructions.
 8. A reference named by a Skill is loaded when the relevant activity needs its guidance, or when the parent Skill explicitly marks it mandatory. Do not assume that every link in a README is a mandatory runtime dependency.
 
@@ -45,7 +47,7 @@ This is the single routing index for instruction loading and specialist delegati
 | `skills/orchestrator/branch-strategy.md` | Before implementation that changes a repository; always preserve the documented/default branch policy |
 | `skills/orchestrator/task-lifecycle.md` | Work is tracked in TASKS.md or task state/transition decisions are needed |
 
-For trivial requests, compress the process and load only the relevant operating instructions. Do not mechanically read every protocol for a one-line answer or isolated low-risk change.
+For trivial requests, compress the process and load only the relevant operating instructions, but never skip actual specialist contact. At least one suitable agent must be invoked even for a one-line answer or isolated low-risk change; keep the handoff proportionate.
 
 ## 3. Domain Skill routing
 
@@ -78,7 +80,7 @@ For trivial requests, compress the process and load only the relevant operating 
 | `security-reviewer` | Threat modeling, security audit, dependency/supply-chain, authz, secrets, CI/CD security, or security remediation is in scope | Always `security-standards`; add domain Skill for the technology being reviewed | Security scope and safe testing boundaries |
 | `github-manager` | Git/GitHub lifecycle operations require dedicated ownership or expertise | Always `github-workflow` + `conventional-commits` when commits are in scope | Branch strategy and applicable GitHub workflow document |
 
-Agent definitions describe responsibilities; they do not prove that an agent can be invoked. If unavailable, the Orchestrator performs the work directly when capable or reports the limitation.
+Agent definitions describe responsibilities; they do not prove that an agent can be invoked. If no suitable agent is available or invocation fails, the Orchestrator must report the limitation and pause substantive work. It must not perform the task directly as a fallback unless the user explicitly authorizes that alternative execution model.
 
 ## 5. Typical project flows
 
@@ -95,7 +97,7 @@ Agent definitions describe responsibilities; they do not prove that an agent can
 9. GitHub Manager: invoke for Git/GitHub operations when dedicated handling is useful; load GitHub and commit Skills.
 10. Orchestrator integrates findings, corrects defects, validates, and reports.
 
-Do not invoke every specialist automatically. Delegate only when the task has meaningful work for that role and the runtime supports it.
+Invoke at least one suitable specialist for every task. For substantial or cross-domain work, invoke each specialist whose distinct contribution is relevant; do not contact unrelated specialists merely to inflate the count. A small task still requires one appropriate agent.
 
 ### New mobile application
 
@@ -103,7 +105,7 @@ Use the same orchestration, with `mobile-development` replacing `web-development
 
 ### Small change / question
 
-Keep the Orchestrator as owner. Load only the relevant domain Skill and the specific protocol needed. Do not create project artifacts or invoke specialists merely for ceremony.
+Keep the Orchestrator as coordinator and accountable owner. Load only the relevant domain Skill and specific protocol needed, and invoke at least one appropriate specialist. Do not create project artifacts or contact unrelated specialists merely for ceremony.
 
 ## 6. Delegation context packet
 
@@ -123,7 +125,7 @@ Do not ask a specialist to rediscover the entire repository or load unrelated Sk
 ## 7. Completion and maintenance
 
 - Record actual agent invocations, Skill files loaded, validation performed, and evidence; never infer them from this map.
-- If a required Skill or agent is missing/unavailable, continue safely where possible and report the gap.
+- If a required Skill is missing, report the gap and continue only if the invoked specialist can safely proceed under an explicit documented fallback. If no suitable agent is available or agent invocation fails, pause substantive work and report the blocker; never silently self-execute.
 - When adding/renaming/removing an agent or Skill, update this map and the relevant AGENT.md/Skill entry points in the same change.
 - Keep this map authoritative for routing; keep detailed technical/process rules in their owning Skill or protocol. Do not duplicate their full content here.
 
