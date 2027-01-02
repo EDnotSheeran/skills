@@ -79,7 +79,11 @@ For every substantial new application, create the six canonical files under `doc
 
 For a new Next.js application, use the fixed source layout in `skills/web-development/nextjs-project-structure.md`. Do not invent a project-specific folder architecture. Add only folders needed by actual features and document justified deviations.
 
-### 7. Produce a decision-complete plan
+### 7. Define the project README hero
+
+For every new substantial project, include an original, project-specific README hero image as a deliverable. Define its visual concept and relationship to the product identity during planning, but create the asset after the visual direction is sufficiently established during implementation. Prefer a designed product visual over a raw screenshot. Include the expected asset location and README placement in the plan. Apply the requirements in `project-artifacts.md` and the relevant domain skill. For existing projects, refresh the hero only when the README or product identity is materially redesigned.
+
+### 8. Produce a decision-complete plan
 
 Before implementation, prepare a concise plan containing:
 - Product summary and target user/outcome.
@@ -94,7 +98,7 @@ Before implementation, prepare a concise plan containing:
 
 The plan must be specific enough that implementation does not require routine product decisions to be sent back to the user. Do not over-specify code-level details that can be decided by the implementer.
 
-### 8. Planning exit gate
+### 9. Planning exit gate
 
 Planning is complete when:
 - The intended outcome and first-release scope are clear.
