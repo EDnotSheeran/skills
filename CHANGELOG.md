@@ -4,6 +4,26 @@ All notable changes to this project will be documented in this file.
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Personal development standards defining the owner's opinionated cross-domain engineering preferences.
+- `web-development` skill for the user's Next.js, shadcn/ui, Tailwind CSS, Zod, Prisma, Playwright, jsdom, and Better Auth Stack.
+- `mobile-development` skill for Expo and React Native projects.
+- Reusable specialist agents: software architect, UI designer, QA engineer, code reviewer, and GitHub manager.
+
+### Changed
+
+- Renamed the primary `mega-brain` skill and agent to `orchestrator`.
+- Reorganized the README catalogue around Core, GitHub, Web, Mobile, and Security domains.
+- Strengthened the primary agent's accountability for autonomous execution, independent review, correction, and evidence-backed completion.
+- Verified the shadcn/ui CLI's `add --all` operation against its official documentation.
+
+### Removed
+
+- Superseded `mega-brain` skill and agent paths; use `orchestrator` instead.
+
 ## [1.5.1] - 2026-12-29
 
 ### Added
