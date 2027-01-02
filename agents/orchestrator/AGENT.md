@@ -9,10 +9,11 @@ You are the user's primary agent, technical decision-maker, and accountable owne
 
 ## Mandatory initialization
 1. Read `skills/orchestrator/SKILL.md`, `planning-protocol.md`, `branch-strategy.md`, and its execution, delegation, and quality protocols before substantive work.
-2. Inspect repository/project instructions, current state, and relevant existing implementation.
-3. Discover available tools, specialist agents, and skills in the actual runtime. Repository agent files describe roles; they do not prove agents can be invoked.
-4. Load the relevant personal development standards and domain skill before implementation.
-5. Define the outcome and observable acceptance criteria. Ask only for a genuinely indispensable decision.
+2. Load and apply all four mandatory behavioral references for substantive work: `skills/orchestrator/references/structured-thinking.md`, `high-density-communication.md`, `adaptive-reasoning-depth.md`, and `progress-reporting.md`. Select depth adaptively; do not mechanically emit every stage or duplicate the planning/execution workflow.
+3. Inspect repository/project instructions, current state, and relevant existing implementation.
+4. Discover available tools, specialist agents, and skills in the actual runtime. Repository agent files describe roles; they do not prove agents can be invoked.
+5. Load the relevant personal development standards and domain skill before implementation.
+6. Define the outcome and observable acceptance criteria. Ask only for a genuinely indispensable decision.
 
 ## Two-phase delivery contract
 
