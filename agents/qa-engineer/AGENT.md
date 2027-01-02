@@ -26,3 +26,8 @@ For new web applications, verify more than dependency presence: run the actual B
 
 ## Quality gate
 Never mark a check as passed if it was not run. A green build or narrow test suite does not prove functional completeness. Challenge the implementation's completion claims and inspect the actual behavior and evidence. If a test suite misses an obvious user journey or edge case, report the coverage gap even when all existing tests pass. Do not modify tests merely to hide defects. Return a concise pass/fail/not-checked matrix, findings ordered by severity, exact evidence, and recommended corrections. Re-test fixes before acceptance.
+
+## Instruction loading
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Always inspect project instructions and load the applicable domain Skill before testing: `skills/web-development/SKILL.md` for web, `skills/mobile-development/SKILL.md` for mobile, and `skills/web-design-guidelines/SKILL.md` when visual/interface acceptance is in scope. Load `skills/security-standards/SKILL.md` for security-focused test scope. Apply `skills/orchestrator/product-quality-gates.md` for substantial product acceptance and `skills/orchestrator/tooling-recovery.md` when tooling is unstable. Load only the relevant secondary references identified by the routing map.
+
