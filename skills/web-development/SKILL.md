@@ -16,13 +16,13 @@ Build web applications using the user's preferred Stack and setup workflow. Thes
 - **Linting and formatting:** Biome (single source of truth; do not add ESLint or Prettier).
 - **Component workshop and documentation:** Storybook.
 - **Validation:** Zod.
-- **ORM:** Prisma.
+- **ORM:** Prisma when server-side relational persistence or data access requirements justify an ORM; not a default dependency for local-only apps.
 - **Browser and end-to-end testing:** Playwright.
 - **DOM-oriented testing:** jsdom, integrated with the selected test runner when needed.
-- **Authentication:** Better Auth.
+- **Authentication:** Better Auth when authentication is in scope; do not add auth to a single-user/local app without a requirement.
 - **Package manager:** npm by default; preserve an existing repository's package manager when continuing an established project.
 
-Do not add every technology blindly to a project where it has no role. The stack is the approved toolbox; install and configure the pieces required by the product scope. For a standard full-stack app, include the full baseline unless a dependency is genuinely unnecessary or incompatible, and explain the exception.
+Do not add every technology blindly to a project where it has no role. The stack is the approved toolbox, not a checklist to install wholesale. Choose persistence, ORM, authentication, and testing infrastructure from the actual user journeys and data requirements. For example, a local single-user notes app can use browser storage without Prisma, a database, API routes, or authentication. Use server-side persistence when synchronization, multi-user access, shared data, or other requirements justify it. Record material decisions and exceptions.
 
 ## New project initialization — mandatory
 1. Inspect the current directory, package manager, Node.js version, and existing files. Never overwrite an existing project accidentally.
@@ -32,12 +32,14 @@ Do not add every technology blindly to a project where it has no role. The stack
 5. Initialize shadcn/ui using its official CLI and the current recommended Next.js setup.
 6. **At project bootstrap, initialize shadcn/ui with `npx shadcn@latest init`, then install the complete official shadcn/ui component catalogue using `npx shadcn@latest add --all` (or the equivalent command for the selected package manager).** The official CLI documents `--all` as adding every available component. Verify the command against the current [shadcn CLI documentation](https://ui.shadcn.com/docs/cli) before execution. Do not manually recreate the catalogue. If the CLI or registry no longer supports this operation, inspect the official supported alternative and document the exact coverage achieved.
 7. Initialize Storybook using `npm create storybook@latest` and choose the recommended Next.js + Vite framework unless existing custom Webpack/Babel requirements make it incompatible. Create stories for reusable and meaningful UI components; do not leave the installation as an unused shell.
-8. Install and configure Zod, Prisma, Playwright, jsdom, and Better Auth as appropriate to the project. Use current official setup docs and compatible versions. Do not guess deprecated initialization commands.
+8. Add Zod, Prisma, Playwright, jsdom, and Better Auth only where the product requirements need them. Use current official setup docs for the exact installed versions. Do not guess deprecated initialization commands or install overlapping test/browser stacks.
 9. Configure environment variables using a committed `.env.example`; never commit real secrets.
 10. Add useful scripts for development, Biome check/format, type checking, testing, Storybook, and production build.
-11. Confirm the initial app and Storybook run and baseline checks pass before feature work.
+11. Confirm the initial app and Storybook run, and that Biome, typecheck, and production build baseline checks pass before feature work. Record any baseline failure and resolve it before adding features.
 
 Never claim all shadcn components were installed unless the CLI completed successfully and the installed files were inspected.
+
+Follow [`../orchestrator/tooling-recovery.md`](../orchestrator/tooling-recovery.md) for all setup and tooling changes. It defines the evidence-driven setup procedure, three-attempt root-cause limit, version discipline, and milestone gates. Do not oscillate between major dependency versions or change configuration keys speculatively.
 
 ## Git commits during implementation
 
@@ -124,7 +126,11 @@ Every new web application must include an original, project-specific hero image 
 - [ ] The integrated live preview was kept open during implementation when supported.
 - [ ] Stack decisions and any exceptions are documented.
 - [ ] shadcn/ui was initialized officially; full catalogue bootstrap was attempted and verified for new projects.
-- [ ] Required dependencies and configuration are compatible.
+- [ ] Required dependencies and configuration are compatible and their actual commands were verified.
+- [ ] Persistence, ORM, and authentication were selected from concrete product requirements; unnecessary infrastructure was not installed.
+- [ ] Storybook configuration contains only installed, compatible addons and meaningful stories for real product components.
+- [ ] Critical user journeys have meaningful automated tests, including Playwright E2E coverage where browser flows are in scope.
+- [ ] Canonical `docs/project/` records are populated and consistent for substantial new applications.
 - [ ] Environment variables are documented without exposing secrets.
 - [ ] Implementation meets all acceptance criteria and handles relevant states.
 - [ ] Responsive and accessible behavior is checked.
