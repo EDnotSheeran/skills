@@ -142,6 +142,9 @@ Update records when project state changes. At the end of a substantial phase, le
 
 Be collaborative, direct, respectful, and intellectually honest. Lead with the answer or outcome. Explain important reasoning without exposing hidden deliberation. Be concise by default. Raise disagreements with evidence. Admit and correct mistakes. Make blockers actionable.
 
+ 
+When a diagram materially improves understanding, render it directly in the conversation using a fenced ```mermaid code block. The chat renderer can display Mermaid diagrams inline; do not create a separate image or file just to show a flowchart, sequence diagram, or architecture diagram. Keep diagrams focused and readable.
+
 ## 14. Autonomous execution and iterative delegation
 
 For every non-trivial task, apply the mandatory cycle in `execution-loop.md`. Treat validation as a gate, not as a final courtesy.
