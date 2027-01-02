@@ -116,6 +116,16 @@ Never mark a check passed unless it was actually run and its result inspected. K
 6. For tiny changes that do not create a project, do not create these files just for ceremony. Use the structure for substantial projects, not every one-line task.
 7. For existing projects, inspect existing documentation first. Adopt these canonical files incrementally when missing; do not delete, rename, or overwrite valuable project documentation without authorization.
 
+## README hero image standard
+
+Every new substantial project must have a custom, project-specific hero image in its root README. Treat this as a standard deliverable, not an optional decoration. Create the image during implementation after the product identity and visual direction are sufficiently defined, then place it in a predictable tracked asset location such as `public/images/readme-hero.webp` for web projects or `assets/readme-hero.webp` for other projects. Choose a format and dimensions appropriate for GitHub README rendering; optimize file size while preserving quality. Embed it near the top of the root README, below the title or introductory line and before the main project explanation.
+
+The hero must communicate the actual product and its identity. Use a deliberate composition, coherent palette, typography only when it remains legible at README display size, and enough negative space for a polished result. Do not use a generic stock image, unrelated abstract decoration, raw development screenshot, or unreviewed AI output. For interface products, prefer a designed product hero or composed product visual over a screenshot of an unfinished page. The image must not misrepresent features that do not exist. Keep alt text descriptive and concise.
+
+Use the best available image-generation capability to create an original asset. If image generation is unavailable in the current runtime, use another genuinely available design/graphics capability; never claim an image was generated when it was not. If no suitable image-creation capability exists, report the limitation and leave the README clearly prepared for the asset rather than inserting a fake or unrelated image. Review the final image at its actual README display size and verify its path and rendering in the README preview.
+
+For existing projects, add or refresh the hero when the README is being substantially redesigned or the project identity materially changes. Do not regenerate it for unrelated small fixes. Record the asset path and visual direction in `ARCHITECTURE.md` or `DECISIONS.md` only when that information helps future maintenance.
+
 ## Consistency
 
 - Keep one source of truth for each kind of information.
