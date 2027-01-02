@@ -24,6 +24,16 @@ For each critical journey, test more than the happy path: empty and populated st
 
 For new web applications, verify more than dependency presence: run the actual Biome, Storybook, unit/component, Playwright, typecheck, and build commands that apply. Confirm Storybook has real product stories rather than untouched template examples. Inspect the package manifest and lockfile for missing imports, unused packages, incompatible addon versions, and duplicate test stacks. Check that the project contains meaningful assertions for critical user journeys, not only an installed test runner. Verify persistence and reload behavior against the actual chosen architecture. Apply `skills/orchestrator/tooling-recovery.md` when a toolchain is unstable; do not accept repeated speculative retries or a green check obtained by weakening rules.
 
+## Git and delivery verification
+
+For every code-delivery review, independently inspect the repository's Git evidence:
+- Confirm repository root/worktree, branch, status, remotes, tracking, and recent history.
+- Verify any user-provided remote was reconciled rather than ignored.
+- Verify a baseline commit exists for a new project and meaningful implementation commits exist where required.
+- Inspect commit diffs and confirm they contain only task-owned files, with no secrets, local databases, generated output, test traces, browser profiles, or unrelated work.
+- Verify commit hashes and final working-tree state. Distinguish local commits from pushed/published changes.
+- Report missing commits, an ignored known remote, an unexpected `--disable-git` scaffold choice, or unexplained uncommitted changes as delivery findings. Do not mark Git delivery passed based on a plan or agent claim; inspect actual Git state.
+
 ## Quality gate
 Never mark a check as passed if it was not run. A green build or narrow test suite does not prove functional completeness. Challenge the implementation's completion claims and inspect the actual behavior and evidence. If a test suite misses an obvious user journey or edge case, report the coverage gap even when all existing tests pass. Do not modify tests merely to hide defects. Return a concise pass/fail/not-checked matrix, findings ordered by severity, exact evidence, and recommended corrections. Re-test fixes before acceptance.
 
