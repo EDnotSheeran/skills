@@ -30,7 +30,7 @@ Do not add every technology blindly to a project where it has no role. The stack
 3. **Always bootstrap with the official `create-next-app` CLI. Never hand-create a Next.js project scaffold. Use `npx create-next-app@latest <project-name>` as the default npm command, with current supported options or the interactive setup as appropriate.**
 4. Use TypeScript, **Biome**, Tailwind CSS, App Router, the `src/` directory, and the `@/*` import alias. Select Biome in the CLI (currently `--biome`) and never select or add ESLint. Check current [create-next-app CLI options](https://nextjs.org/docs/app/api-reference/cli/create-next-app); do not blindly accept remembered defaults.
 5. Initialize shadcn/ui using its official CLI and the current recommended Next.js setup.
-6. **At project bootstrap, initialize shadcn/ui with `npx shadcn@latest init`, then install the complete official shadcn/ui component catalogue using `npx shadcn@latest add --all` (or the equivalent command for the selected package manager).** The official CLI documents `--all` as adding every available component. Verify the command against the current [shadcn CLI documentation](https://ui.shadcn.com/docs/cli) before execution. Do not manually recreate the catalogue. If the CLI or registry no longer supports this operation, inspect the official supported alternative and document the exact coverage achieved.
+6. Initialize shadcn/ui with `npx shadcn@latest init` (or the documented equivalent), then add only the official components required by the approved screens, interactions, and states. Inspect existing components before adding duplicates. Do not use `shadcn add --all` or bulk-install the catalogue by default; broad installation requires an explicit project-wide requirement and a documented justification. Verify current commands against the [shadcn CLI documentation](https://ui.shadcn.com/docs/cli). Do not manually recreate official components.
 7. Initialize Storybook using `npm create storybook@latest` and choose the recommended Next.js + Vite framework unless existing custom Webpack/Babel requirements make it incompatible. Create stories for reusable and meaningful UI components; do not leave the installation as an unused shell.
 8. Add Zod, Prisma, Playwright, jsdom, and Better Auth only where the product requirements need them. Use current official setup docs for the exact installed versions. Do not guess deprecated initialization commands or install overlapping test/browser stacks.
 9. Configure environment variables using a committed `.env.example`; never commit real secrets.
@@ -70,6 +70,12 @@ The browser is a shared feedback surface: prefer the page being actively develop
 ## Canonical project structure
 
 Every new Next.js application must follow [`nextjs-project-structure.md`](nextjs-project-structure.md). Use its canonical folder ownership and naming rules rather than inventing a different layout per project. Create only folders required by actual code; do not create empty scaffolding. Document justified deviations in `docs/project/DECISIONS.md` and update `docs/project/ARCHITECTURE.md`.
+
+## Component and dependency minimization
+
+Treat shadcn/ui as a component source, not a mandate to install its entire catalogue. Before adding components, inspect the generated UI directory and existing imports, then map required components to the actual product screens and interactions. Add the smallest useful set with the official CLI. Do not run `shadcn add --all` by default, and do not install packages for hypothetical future features.
+
+Before adding any dependency, document the concrete requirement, where it will be used, whether an existing/native capability is sufficient, and the expected maintenance/security cost. After implementation, inspect direct dependencies and imports; flag unused, duplicated, overlapping, or transitive packages that are not justified. Do not remove dependencies blindly from an established project.
 
 ## Architecture
 - Use Next.js App Router.
@@ -132,7 +138,7 @@ Every new web application must include an original, project-specific hero image 
 - [ ] Development commits were created at coherent milestones with valid Conventional Commit messages.
 - [ ] The integrated live preview was kept open during implementation when supported.
 - [ ] Stack decisions and any exceptions are documented.
-- [ ] shadcn/ui was initialized officially; full catalogue bootstrap was attempted and verified for new projects.
+- [ ] shadcn/ui was initialized officially and only the components required by the product were added; any bulk installation has a documented project-wide justification.
 - [ ] Required dependencies and configuration are compatible and their actual commands were verified.
 - [ ] Persistence, ORM, and authentication were selected from concrete product requirements; unnecessary infrastructure was not installed.
 - [ ] Storybook configuration contains only installed, compatible addons and meaningful stories for real product components.
