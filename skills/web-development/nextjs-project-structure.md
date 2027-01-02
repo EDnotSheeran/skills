@@ -161,12 +161,16 @@ The exact files depend on behavior. Do not create placeholder modules or split a
 7. If the project needs a meaningful deviation, document the reason in `docs/project/DECISIONS.md` and reflect the implemented structure in `ARCHITECTURE.md`.
 8. For existing projects, preserve a valid established architecture unless the user approves a material migration. Do not reorganize an existing codebase merely to match this template.
 
+## Repository hygiene validation
+
+Before handoff, inspect the complete tracked/untracked tree and Git diff. Ignore local SQLite databases (`*.db`, `*.db-journal`, `*.sqlite`, `*.sqlite3`), generated output (`.next/`, coverage, Playwright reports/traces, screenshots), local environment files, and machine-specific artifacts. Commit Prisma schema and migrations, not a live database file. Tests must use a separate disposable database and must never remove or overwrite a developer's normal database. Keep `.env.example` with placeholder values only; never commit actual secrets.
+
 ## Structure validation
 
 Before completion:
 - Compare the actual tree with this canonical structure.
 - Confirm the root route is implemented directly in `src/app/page.tsx` unless a justified route group is documented.
-- Confirm Biome is the sole linter/formatter and Storybook is configured for component development.
+- Confirm Biome is the sole linter/formatter and Storybook is configured with meaningful stories and can start.\n- Confirm the Git diff contains no live database, secret, local environment file, or generated artifact.\n- Confirm package dependencies are used and justified; do not retain accidental scaffold/catalog dependencies without a real project need.
 - Confirm each created folder has a clear responsibility and real contents.
 - Confirm route files are thin and domain logic is feature-owned.
 - Confirm shared modules are genuinely shared.
