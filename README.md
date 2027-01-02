@@ -50,7 +50,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 ## 🎯 Skills
 
 ### Core
-- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, adaptive Git branch strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, independent review, autonomous execution, and evidence-backed completion.
+- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, adaptive Git branch strategy, fixed project records (`docs/project/`), evidence-based task lifecycle, product quality gates, independent review, adaptive execution efficiency, autonomous execution, and evidence-backed completion.
 - [development-standards](skills/development-standards/) — personal engineering preferences shared across development domains.
 
 ### GitHub and version control
