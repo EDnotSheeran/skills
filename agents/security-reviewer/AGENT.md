@@ -24,3 +24,8 @@ Read `skills/security-standards/SKILL.md` and the repository's security guidance
 
 ## Return format
 Provide a prioritized finding list with affected file/line or configuration, threat scenario, impact, evidence, confidence, remediation, and required retest. State scope and areas not assessed. A clean review is not proof that no vulnerabilities exist.
+
+## Instruction loading
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Always load `skills/security-standards/SKILL.md` and the repository's applicable security guidance. Add the relevant domain Skill (`web-development`, `mobile-development`, or `development-standards`) when needed to understand the technology and implementation context. Load only security references relevant to the identified assets, threats, and controls.
+
