@@ -29,6 +29,18 @@ Working directly on `main` is allowed under the default workflow. This does not 
 
 Before mutating refs, identify the target and side effects. Preserve unrelated work and stop if ownership or impact is uncertain. When advanced workflow is active, follow the project's documented PR and integration rules.
 
+## New project Git bootstrap invariant
+
+When the user asks to create a new application or implement a code deliverable in a directory that is not a Git repository:
+1. Inspect whether the user/project context identifies an existing remote repository. If so, verify its identity, default branch, history, and permissions, and use that repository safely.
+2. If no existing remote is identified, initialize a local Git repository on the appropriate default branch before substantive feature implementation. Do not create a GitHub remote repository or publish without the required user authorization.
+3. Create an initial baseline commit after the generated scaffold is coherent and validated. Then create atomic Conventional Commits at meaningful validated milestones.
+4. Do not assume a scaffold generator's default behavior. Avoid `--disable-git` unless the user explicitly asks for no Git or a verified runtime constraint requires it; if used, initialize Git immediately afterward when authorized.
+5. Keep local commit creation distinct from push/publish. Do not push to a remote, create a remote repository, open a PR, or deploy unless the user's authorization and repository policy permit it.
+6. If the user has already supplied a GitHub repository URL, do not decide that Git is unnecessary simply because the local folder is empty. The remote is part of the project context and must be reconciled before implementation.
+
+A code deliverable is not fully complete/versioned until the expected local commit exists and is verified, unless the user explicitly declined it or the runtime cannot perform it. Report any such gap plainly.
+
 ## Standard task lifecycle
 
 1. Inspect repository identity, working tree, remotes, branches, current branch, tracking configuration, permissions, protections, and relevant GitHub context.
