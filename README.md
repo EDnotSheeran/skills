@@ -59,7 +59,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 
 ### Web development
 - [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including a canonical application folder structure (`nextjs-project-structure.md`).
-- [web-design-guidelines](skills/web-design-guidelines/) — design-first interface quality, responsive behavior, accessibility, and browser-based visual validation.
+- [web-design-guidelines](skills/web-design-guidelines/) — design-first interface quality, 20 practical UX and Gestalt principles, responsive behavior, accessibility, and browser-based visual validation.
 
 ### Mobile development
 - [mobile-development](skills/mobile-development/) — Expo and React Native project setup, architecture, and validation.
