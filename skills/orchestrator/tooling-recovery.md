@@ -81,6 +81,23 @@ Biome is the sole linter and formatter for new web projects. Do not add ESLint o
 - Do not install multiple overlapping browser test stacks without a concrete need.
 - If a test runner has no meaningful tests, do not report the test suite as validating the product.
 
+## 3A. Plan CLI operations before execution
+
+Before running any project generator, framework CLI, component registry CLI, test/browser installer, or setup wizard:
+1. Identify the exact desired outcome and the smallest supported command that achieves it.
+2. Read the current official documentation for the installed/selected version. Verify every non-obvious flag, positional argument, interactive prompt, default, and package-manager behavior.
+3. Inspect the target directory and existing configuration so the command will not overwrite or duplicate setup.
+4. Determine whether the CLI installs dependencies, runs lifecycle scripts, downloads binaries, creates agent instructions/Skills, modifies `AGENTS.md`, registers extensions/MCP servers/hooks, changes Git state, or performs network writes.
+5. Prepare one complete, non-interactive invocation where supported. Prefer explicit options over repeated interactive guessing, but do not invent flags or suppress meaningful prompts.
+6. If the CLI has unsafe or unnecessary secondary behavior, use a documented opt-out. If no safe opt-out exists, stop and request separate approval under `security-standards`; approval for the parent tool does not authorize secondary installations.
+7. Execute once, inspect the complete output and resulting diff, and verify only the intended setup was performed.
+
+Do not use trial-and-error as a substitute for documentation. A retry is justified only by a new, evidence-backed hypothesis. Do not blindly repeat initialization commands or install entire registries/catalogues as a convenience.
+
+### Component and dependency selection
+
+Install only the components and packages required by the product's approved screens, journeys, states, and architecture. Before adding a component catalogue or package group, identify the actual required members and compare the cost of selective installation with bulk installation. Bulk installation (such as a CLI `--all` option) is not the default and requires a concrete project-wide need; it must not be used merely to pre-populate a toolbox. After setup, inspect the manifest, lockfile, generated files, and imports; remove unused additions only when safe and authorized. Record material deviations and justify any broad installation.
+
 ## 4. Failure recovery and retry budget
 
 After any failed command:
