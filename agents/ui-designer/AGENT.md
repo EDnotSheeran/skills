@@ -39,3 +39,6 @@ Do not approve an interface solely because it compiles or resembles a reference 
 
 Use `skills/orchestrator/agent-skill-routing.md` as the authoritative routing map. Load `skills/web-design-guidelines/SKILL.md` for interface work and consult its design/UX references during design, then its visual-critique/completion references during independent review. Load `skills/web-development/SKILL.md` only when implementation constraints or component architecture need to inform the design. Do not load unrelated domain Skills.
 
+## Visual acceptance evidence
+
+Apply `skills/orchestrator/implementation-discipline.md` during browser review. Confirm the preview is the current project and intended route before judging it. Compare fresh screenshots against the product brief and visual plan, not merely against the implementation's own output. Inspect the full initial viewport and meaningful content below it at desktop, tablet, and mobile sizes. Evaluate composition, hierarchy, density, alignment, typography, spacing, consistency, and responsive reflow. Report functional behavior separately from visual quality and require fresh screenshots after high/medium-impact corrections.
