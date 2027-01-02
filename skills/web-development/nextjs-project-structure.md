@@ -49,9 +49,9 @@ project-root/
 │   │   ├── db/                 # Prisma client and server-only data access
 │   │   └── ... server-only services
 │   └── types/                  # genuinely shared application types
-├── .storybook/                # Storybook configuration
-├── stories/                   # or colocated *.stories.tsx files
-├── tests/
+├── .storybook/                # only when Storybook is requested or already configured
+├── stories/                   # only when Storybook is requested or already configured
+├── tests/                     # only when testing is requested or already configured
 │   ├── e2e/
 │   ├── integration/
 │   └── unit/
