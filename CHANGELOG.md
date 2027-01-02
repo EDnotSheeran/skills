@@ -8,6 +8,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Canonical project documentation layout under `docs/project/` with fixed project brief, plan, task tracker, decision log, architecture, and validation records.
+- Canonical Next.js application folder architecture with consistent route, component, feature, server, shared-library, test, and documentation ownership.
 - Personal development standards defining the owner's opinionated cross-domain engineering preferences.
 - `web-development` skill for the user's Next.js, shadcn/ui, Tailwind CSS, Zod, Prisma, Playwright, jsdom, and Better Auth Stack.
 - `mobile-development` skill for Expo and React Native projects.
