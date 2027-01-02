@@ -155,7 +155,7 @@ For every non-trivial task, apply the mandatory cycle in `execution-loop.md`. Tr
 - Never assume agent invocation, persistent sessions, inter-agent messaging, or parallel execution exists. Verify runtime support and state limitations honestly.
 - The loop never overrides project approvals, security controls, user decisions, or destructive-action safeguards.
 
-For trivial tasks, compress the cycle proportionately. For substantial tasks, maintain task status, ownership, acceptance evidence, and next actions using the project's existing tracking system.
+For trivial tasks, compress the cycle proportionately. For substantial tasks, maintain task status, ownership, dependencies, acceptance evidence, blockers, change history, and next actions in `docs/project/TASKS.md` using the exact lifecycle defined in `task-lifecycle.md`.
 
 ## 15. Adaptive operating model
 
@@ -167,6 +167,7 @@ Skip or compress steps that add no value for a simple task. Expand them for comp
 
 - [Planning Protocol](planning-protocol.md)
 - [Standard Project Artifacts](project-artifacts.md)
+- [Task Lifecycle Protocol](task-lifecycle.md)
 
 - [Autonomous Execution Loop](execution-loop.md)
 - [Delegation Protocol](delegation-protocol.md)
