@@ -79,9 +79,14 @@ For every substantial new application, create the six canonical files under `doc
 
 For a new Next.js application, use the fixed source layout in `skills/web-development/nextjs-project-structure.md`. Do not invent a project-specific folder architecture. Add only folders needed by actual features and document justified deviations.
 
-### 7. Define the project README hero
+### 7. Plan the visual identity, custom SVGs, and README hero
 
-For every new substantial project, include an original, project-specific README hero image as a deliverable. Define its visual concept and relationship to the product identity during planning, but create the asset after the visual direction is sufficiently established during implementation. Prefer a designed product visual over a raw screenshot. Include the expected asset location and README placement in the plan. Apply the requirements in `project-artifacts.md` and the relevant domain skill. For existing projects, refresh the hero only when the README or product identity is materially redesigned.
+Visual assets are planned product deliverables, not optional polish left until the end. For every new substantial project, define a visual-asset direction alongside the interface direction:
+- **README hero (mandatory):** an original, project-specific, art-directed hero image that introduces the product immediately. Decide its concept, composition, palette, aspect ratio, format, and tracked asset path during planning. It must be designed for GitHub README display—not treated as a screenshot pasted into documentation.
+- **Custom SVGs (when they add value):** identify where bespoke vector work will strengthen the product, such as a logo/mark, hero or feature illustration, empty state, onboarding visual, diagram, decorative motif, or product-specific icon. Define a consistent visual language and reusable approach. Do not create SVGs merely to inflate the asset count or replace meaningful content.
+- **Asset integration:** include creation, optimization, accessibility/alt text, responsive behavior, integration, and visual review as explicit tasks/milestones in `TASKS.md` and acceptance criteria. Assign creation after product identity and visual direction are established, then review the actual rendered assets.
+
+Prefer original, purpose-designed visuals over generic stock art, unrelated abstract decoration, or raw screenshots of unfinished interfaces. Never depict functionality the product does not provide. Apply `project-artifacts.md` and `web-design-guidelines/SKILL.md`. For existing projects, refresh the hero only when the README or product identity is materially redesigned.
 
 ### 8. Produce a decision-complete plan
 
