@@ -261,7 +261,7 @@ SVGs should be:
 - Carefully composed rather than generic clip-art.
 - Implemented with inline SVG or standalone `.svg` assets as appropriate.
 
-Do not use SVGs everywhere indiscriminately. Use real, relevant images when photography or authentic imagery is the better fit. Do not use a decorative SVG as a substitute for meaningful product content.
+Use SVGs deliberately and extensively when they are an appropriate way to create original visual content. **When image-generation tools are unavailable, an original standalone SVG is the default image-creation fallback** for hero artwork, product/feature illustrations, abstract/editorial compositions, empty states, diagrams, and visual storytelling. Do not omit a requested or required visual asset solely because raster image generation is unavailable. Build a complete, art-directed SVG asset (not a token placeholder or generic icon), save it as a reusable .svg file when it is a project asset, and verify its appearance at its actual display size. Use real, relevant raster images when photography or authentic imagery is essential; do not pretend an SVG is a photograph or use an unrelated image. For ordinary interface icons, prefer the established icon system rather than drawing a new SVG for every control.
 
 ### Images and avatars
 
