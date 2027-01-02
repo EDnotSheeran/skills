@@ -8,6 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Standardized original, project-specific README hero imagery for every new substantial web and mobile project, including asset placement, visual direction, optimization, accessibility text, rendering verification, and honest capability fallback.
 - Adaptive execution-efficiency protocol covering proportional planning, infrastructure selection, incremental validation, retry strategy, observable time/effort tracking, and adaptive checkpoints without hard deadlines or quality shortcuts.
 - Mandatory product quality gates for standards/architecture compliance, complete functional journeys, visual product acceptance, independent review, evidence integrity, and failure recovery.
 - Adaptive Git branch strategy for the Orchestrator, including repository-state inspection, criteria for creating or reusing branches, protection of existing work, and recording the decision in project planning.
@@ -22,6 +23,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- Added the README hero image requirement to project planning, project artifacts, web/mobile development standards, and product acceptance review.
 - Added efficiency guidance across Orchestrator, planning, execution, and acceptance so simple tasks avoid unnecessary infrastructure, redundant checks, excessive ceremony, and repeated debugging while preserving mandatory quality standards.
 - Strengthened Orchestrator, QA Engineer, UI Designer, and Code Reviewer responsibilities to detect standards drift, weak functional coverage, visual composition defects, repository hygiene issues, and unsupported completion claims.
 - Added explicit web-project checks for Biome, meaningful Storybook configuration, canonical Next.js structure, justified dependencies, and exclusion of local databases/generated artifacts from Git.
