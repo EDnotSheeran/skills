@@ -4,6 +4,18 @@
 Reduce avoidable implementation churn by making repository state, file operations, tooling changes, and validation evidence explicit. This protocol supplements (and does not replace) planning, tooling recovery, execution-loop, product-quality, and domain-specific requirements.
 Apply it to every non-trivial implementation. Compress it for small changes.
 
+## 0. Git delivery gate
+
+Before any new project scaffold or substantive code implementation, establish Git as part of the deliverable:
+- Inspect whether the workspace is inside a repository/worktree and record branch, status, remotes, tracking, and recent commit.
+- Reconcile any repository URL or repository identity already supplied by the user/project context. An identified existing remote is not optional context; inspect and use it safely.
+- If no local repository exists, initialize Git before feature implementation unless the user explicitly declines or the runtime demonstrably cannot. Do not use `--disable-git` by default; if a scaffold tool requires it, initialize Git immediately after the scaffold is valid.
+- Make an initial baseline commit after the scaffold passes the baseline checks; then create coherent, validated milestone commits under the active branch policy and Conventional Commit rules.
+- Inspect status/diff and stage only task-owned files. Exclude secrets, local data, dependencies, build outputs, reports, browser profiles, and unrelated changes.
+- Verify the commit exists and the working tree matches the expected state. Distinguish local commit from remote push/publication; follow authorization rules for all remote writes.
+
+Git status, commit hash, and any uncommitted remainder are required delivery evidence for code tasks. A missing commit is a blocker, not a silent exception or a completed delivery.
+
 ## 1. Establish the real workspace state
 Before creating or editing files:
 1. Confirm the repository root and current working directory.
