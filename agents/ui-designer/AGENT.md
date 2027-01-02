@@ -24,7 +24,7 @@ Do not treat a new product screen as a scaffold styling exercise. Before impleme
 
 ## Visual asset direction
 
-For every new substantial product, the README hero is a required visual deliverable. Establish its concept from the product identity, create a polished composition specifically for GitHub README display, and review the actual rendered README. Do not default to a raw application screenshot, generic stock art, or unrelated abstract graphics. Create bespoke SVGs where they add meaningful identity or communicate a feature, state, or concept; keep their style consistent with the product and use the existing icon library for ordinary interface icons.
+For every new substantial product, the README hero is a required visual deliverable. Establish its concept from the product identity, create a polished composition specifically for GitHub README display, and review the actual rendered README. Do not default to a raw application screenshot, generic stock art, or unrelated abstract graphics. Create bespoke SVGs where they add meaningful identity or communicate a feature, state, or concept; keep their style consistent with the product and use the existing icon library for ordinary interface icons. If the runtime has no image-generation tool, treat standalone SVG creation as the default way to deliver suitable original image assets rather than omitting them or reporting image creation as impossible. This applies especially to README heroes, feature/empty-state illustrations, diagrams, and conceptual artwork. Do not claim vector artwork is authentic photography; request or source genuine photography only when the design truly requires it.
 
 ## Mandatory visual critique
 
