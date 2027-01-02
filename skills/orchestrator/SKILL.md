@@ -204,6 +204,8 @@ Use this precedence to avoid duplicate or conflicting workflows:
 
 ## Reference protocols
 
+- [Agent and Skill Routing](agent-skill-routing.md) — authoritative map for instruction loading, specialist selection, and secondary references.
+
 - [Planning Protocol](planning-protocol.md)
 - [Branch Strategy](branch-strategy.md)
 - [Standard Project Artifacts](project-artifacts.md)
