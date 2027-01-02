@@ -30,6 +30,10 @@ Before returning work, inspect:
 
 Fix in-scope issues and rerun affected checks.
 
+## Mandatory standards and acceptance integrity
+
+Treat the user's personal Stack, repository instructions, canonical architecture, and domain-skill requirements as acceptance criteria—not optional suggestions. Inspect the actual project and report any mismatch. Never mark a required standard as satisfied because the app runs. Distinguish pre-existing deviations from changes introduced by your task; document justified exceptions and escalate material migrations rather than silently performing them. Keep implementation completion separate from independent acceptance. A task is ready for review only when all required owner checks have run and evidence is attached; Orchestrator/reviewer decides whether it is done.
+
 ## Evidence
 
 For each check, report what was checked, the command/method, result, failure details, and which criterion it supports. Never report skipped or failed checks as passed. If a required tool is unavailable, state that limitation.
