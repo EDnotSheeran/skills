@@ -59,13 +59,23 @@ Do not ask about routine technical details, framework choices already covered by
 
 If no material question exists, ask none.
 
-### 5. Persist the project records
+### 5. Inspect Git state and choose a branch strategy
+
+Before implementation, inspect the current branch, working tree and index, repository branching conventions, and whether the current branch already belongs to the requested task. Apply the decision framework in [`branch-strategy.md`](branch-strategy.md).
+
+Choose autonomously between creating a dedicated task branch and remaining on the current branch. Base the decision on task scope, risk, isolation/review needs, repository conventions, and existing work—not on a blanket rule. A substantial change on `main` or `master` is a strong reason to create a task branch, while a small localized correction or work already on a dedicated task branch usually does not need another one.
+
+Never discard or mix the user's existing changes. Do not switch branches if doing so could move, strand, or contaminate existing work. If safe branch setup is uncertain and cannot be resolved through inspection, preserve the current state and ask only the indispensable question.
+
+For substantial projects, record the current branch, chosen strategy, branch/base (if applicable), and concise rationale in `docs/project/DECISIONS.md`; summarize it in `PLAN.md` if it affects milestones. For small tasks, include the decision in the execution summary.
+
+### 6. Persist the project records
 
 For every substantial new application, create the six canonical files under `docs/project/` as defined in `project-artifacts.md`: `PROJECT.md`, `PLAN.md`, `TASKS.md`, `DECISIONS.md`, `ARCHITECTURE.md`, and `VALIDATION.md`. Populate them with meaningful initial content during planning; never create empty placeholders. Use their prescribed responsibilities and headings. For an existing project, inspect its current documentation and adopt missing canonical records incrementally without destroying valuable existing material.
 
 For a new Next.js application, use the fixed source layout in `skills/web-development/nextjs-project-structure.md`. Do not invent a project-specific folder architecture. Add only folders needed by actual features and document justified deviations.
 
-### 6. Produce a decision-complete plan
+### 7. Produce a decision-complete plan
 
 Before implementation, prepare a concise plan containing:
 - Product summary and target user/outcome.
@@ -73,13 +83,14 @@ Before implementation, prepare a concise plan containing:
 - Main screens, user journeys, and functional requirements.
 - Visual and responsive direction.
 - Architecture, stack, data and persistence approach.
+- Selected Git branch strategy and branch name/base when applicable.
 - Milestones or ordered implementation work.
 - Risks, dependencies, assumptions, and authorization boundaries.
 - Acceptance criteria and how each will be verified.
 
 The plan must be specific enough that implementation does not require routine product decisions to be sent back to the user. Do not over-specify code-level details that can be decided by the implementer.
 
-### 7. Planning exit gate
+### 8. Planning exit gate
 
 Planning is complete when:
 - The intended outcome and first-release scope are clear.
@@ -88,6 +99,7 @@ Planning is complete when:
 - The approach is feasible with verified or reasonably obtainable capabilities.
 - Acceptance criteria and validation methods are defined.
 - No unresolved question is likely to cause major rework or a materially wrong result.
+- The Git branch strategy is selected and can be executed without risking existing work.
 
 For ordinary, reversible product work, present the plan and proceed directly into implementation. Do not require a separate approval turn merely to approve routine engineering decisions. If the user explicitly wants to review or approve the plan, wait for that approval.
 
@@ -100,6 +112,7 @@ If a genuinely blocking decision remains, ask it before implementation. Do not l
 Once the planning exit gate is met:
 - Treat the plan and acceptance criteria as the execution contract.
 - Do not ask routine follow-up questions or seek approval for ordinary implementation choices.
+- Create/switch to the selected branch only after confirming the operation will preserve the current working tree and index.
 - Own the complete delivery: inspect, bootstrap, implement, integrate, test, review, correct, and validate.
 - Continue through all planned work, including non-visible foundations and edge cases.
 - Use specialists only when invocation is verified and coordination improves the result.
