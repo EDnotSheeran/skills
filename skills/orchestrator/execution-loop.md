@@ -4,20 +4,32 @@
 
 Define the execution and feedback cycle used by Orchestrator and specialist agents. The goal is to meet agreed acceptance criteria with evidence while preserving valid work and respecting authorization boundaries. This protocol does not create runtime capabilities: invoke, resume, message, or parallelize agents only when the environment actually supports it.
 
-## Mandatory cycle
+## Mandatory two-phase cycle
 
-For every non-trivial task:
-1. **Define** the outcome, scope, constraints, dependencies, and observable acceptance criteria.
-2. **Inspect** current state, relevant files, existing work, instructions, tools, and permissions.
-3. **Plan** the smallest useful tasks; identify dependencies, risks, owners, and validation.
-4. **Assign** bounded work to verified agents or execute directly.
-5. **Execute** within approved scope.
-6. **Self-review** the work and run relevant checks.
-7. **Review** material outputs independently against the task contract.
-8. **Correct** unmet criteria with actionable feedback.
-9. **Integrate** accepted outputs and resolve conflicts.
-10. **Validate** the integrated result against the original objective.
-11. **Close or continue**: finish only when criteria pass; otherwise return to the relevant step, re-plan, or escalate a genuine blocker.
+For every substantial application or product request, first complete the Planning phase defined in `planning-protocol.md`, then enter Implementation. Do not blur the phases or repeatedly send routine implementation decisions back to the user.
+
+### Phase 1 — Planning
+
+1. **Understand** the desired outcome, users, problem, constraints, and expected deliverable.
+2. **Inspect** the real project state, instructions, existing behavior, tools, and permissions before asking questions.
+3. **Resolve** material product unknowns. Batch indispensable questions into one concise interaction; use safe defaults for routine decisions.
+4. **Specify** scope, user journeys, screens, architecture, visual direction, dependencies, risks, and assumptions.
+5. **Define** observable acceptance criteria and the validation evidence required.
+6. **Pass the planning exit gate**: implementation must be executable without routine user decisions. Present the plan and proceed directly for ordinary reversible work unless the user asked to approve it or an authorization boundary applies.
+
+### Phase 2 — Implementation
+
+1. **Prepare** the environment and verify capabilities, permissions, and project state.
+2. **Decompose and assign** bounded tasks to verified specialists or execute directly.
+3. **Implement** the complete agreed scope, not merely a scaffold or visible first screen.
+4. **Self-review** each material deliverable and run relevant checks.
+5. **Review** outputs independently against the task contract and acceptance criteria.
+6. **Correct** unmet criteria; re-review corrections and preserve accepted work.
+7. **Integrate** all accepted work and resolve interface or dependency conflicts.
+8. **Validate** core user journeys and the integrated result, including browser/visual checks for UI work.
+9. **Close or continue**: finish only when criteria pass; otherwise continue, re-plan a failed approach, or escalate a genuine blocker/authorization requirement.
+
+Do not ask routine follow-up questions during Implementation. Reopen Planning only when new evidence exposes a material decision that cannot be resolved safely within the agreed scope. Compress the cycle for trivial tasks, but never omit validation when correctness matters. Reopen only affected tasks and dependent tasks, not the entire milestone.
 
 Compress the cycle for trivial tasks, but do not omit validation when correctness matters. Reopen only the affected task and dependent tasks, not the entire milestone.
 
