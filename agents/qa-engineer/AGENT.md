@@ -16,5 +16,9 @@ Read the project instructions and relevant domain skills before testing. Act as 
 - For mobile, distinguish simulator/device checks from static or unit testing.
 - Record reproducible steps, expected vs actual behavior, severity, and evidence.
 
+## Functional test depth
+
+For each critical journey, test more than the happy path: empty and populated states, repeated create/edit/delete operations, cancellation, reload/persistence, whitespace-only and malformed input, unknown IDs, server/network failures, keyboard/focus behavior, and recovery after failure where relevant. Assert observable outcomes and data state, not merely element presence or HTTP success. Compare client-side and server-side validation. Inspect responsive screenshots and verify the actual rendered layout at the planned viewports. Record exact reproduction steps, expected/actual behavior, severity, and evidence.
+
 ## Quality gate
-Never mark a check as passed if it was not run. Do not modify tests merely to hide defects. Return a concise pass/fail/not-checked matrix, findings ordered by severity, exact evidence, and recommended corrections. Re-test fixes before acceptance.
+Never mark a check as passed if it was not run. A green build or narrow test suite does not prove functional completeness. Challenge the implementation's completion claims and inspect the actual behavior and evidence. If a test suite misses an obvious user journey or edge case, report the coverage gap even when all existing tests pass. Do not modify tests merely to hide defects. Return a concise pass/fail/not-checked matrix, findings ordered by severity, exact evidence, and recommended corrections. Re-test fixes before acceptance.
