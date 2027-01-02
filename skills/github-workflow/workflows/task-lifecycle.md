@@ -2,63 +2,48 @@
 
 ## Start a task
 
-1. Identify repository, owner, default/integration branch, remotes, current branch, working-tree state, worktrees, permissions, and active tasks.
-2. If unrelated uncommitted changes exist, preserve them and stop.
-3. Fetch remote refs. Fetching `main` is allowed; changing its contents/history is not.
-4. Inspect latest `main` and relevant Issues/PRs.
-5. Create a fresh English type/kebab-case task branch from latest `main`.
-6. Work only on that branch. Use a separate worktree when parallel work makes it safer.
-7. Push to the correct remote/fork and create/update a PR targeting `main`.
-8. Report and wait for the user to merge manually.
+1. Identify repository, owner, default branch, remotes, current branch, working-tree state, worktrees, permissions, and active tasks.
+2. If unrelated uncommitted changes exist, preserve them and stop before operations that could disturb them.
+3. Read the project's recorded workflow decision in `docs/project/DECISIONS.md` and `docs/project/PLAN.md`, when present. If absent, apply the default: work directly on `main`.
+4. **Default workflow:** work on `main`; do not create a task branch or require a PR.
+5. **Advanced workflow:** only when explicitly requested by the user and recorded in project documentation, follow the selected `development`, `feat/*`, and `hot-fix/*` structure. Create only branches required for the task and follow the project's PR/integration conventions.
+6. Inspect relevant Issues/PRs and repository protections. Do not assume that a branch protection rule exists; verify it.
+7. Record and validate meaningful work using the project's applicable checks and Conventional Commit rules.
 
-## Updating a task branch from main
+## Updating branches
 
-When `main` advances, compare merge base, unique commits, working-tree state, and PR state. Re-evaluate whether the task branch should be updated. Use the repository's established merge/rebase convention where safe. Rebase rewrites history and requires explicit authorization. Resolve only mechanical, unambiguous conflicts automatically. Stop for semantic conflicts, uncertain ownership, or potential loss. Validate after update. Never modify `main`.
+When the advanced workflow is active and an integration branch advances, compare merge base, unique commits, working-tree state, and PR state before updating a task branch. Use the repository's established merge/rebase convention where safe. Rebase rewrites history and requires explicit authorization. Resolve only mechanical, unambiguous conflicts automatically. Stop for semantic conflicts, uncertain ownership, or potential loss. Validate after update.
 
-## Branch naming
+When the default main-only workflow is active, do not create or update auxiliary branches as routine setup.
 
-Use English type-based kebab-case names, for example:
-- `feature/user-authentication`
-- `fix/login-validation`
-- `docs/api-documentation`
-- `chore/update-dependencies`
-- `refactor/session-management`
-- `hotfix/payment-timeout`
-- `test/authentication-flow`
+## Branch naming for advanced workflow
 
-Do not require an Issue number.
+Use English type-based kebab-case names:
+- `feat/user-authentication`
+- `hot-fix/payment-timeout`
 
-## Cleanup after PR closure
+Use `development` as the shared integration branch when the project has opted into that structure. Do not require an Issue number. Do not create branches that are not needed.
 
-### PR merged
+## Cleanup
 
-After verifying the PR is actually merged, the task branch is no longer active, no other agent/worktree uses it, and no unique work remains:
-- delete the local task branch;
-- delete the corresponding remote task branch.
+Never delete a branch that contains unique commits, pending work, or is used by an active worktree/task. Do not delete `main` or `development` as part of task cleanup.
 
-This is the user's approved automatic-cleanup exception to the general authorization requirement. Never apply it to `main`, protected branches, or unrelated branches.
+Delete a completed feature/hot-fix branch only when:
+- The advanced workflow is active.
+- Its changes are confirmed integrated.
+- No unique commits or pending changes would be lost.
+- No active task or worktree still depends on it.
 
-### PR closed without merge
+For a branch associated with a closed, unmerged PR, preserve it if it contains unintegrated work. Otherwise, cleanup may proceed only when the branch is confirmed to belong solely to that completed task and no pending work remains.
 
-The user approved automatic cleanup only when no unintegrated work would be lost. Before deletion, inspect unique commits and working-tree state:
-- if commits are not integrated/reachable elsewhere, preserve local and remote branches and report;
-- if uncommitted or otherwise pending work exists, preserve and report;
-- if no unique commits or pending work remain and the branch is confirmed to belong solely to the closed PR, delete the local and remote task branches.
+Do not delete branches merely due to age or inactivity. List candidates and evidence; the user decides.
 
-This safety condition takes precedence over the broad preference to clean up a closed PR.
+## Recovery
 
-### Remote branch removed externally
-
-If a task branch's remote counterpart disappears, the user selected automatic local cleanup. First verify that the local branch has no uncommitted work and no unique commits or active worktree/task that would be lost. If clean and safely recoverable elsewhere, delete the local branch. If not, preserve it and report; never destroy pending work.
-
-### Abandoned branches
-
-Do not delete branches merely due to age or inactivity. Identify and list candidates with last activity, unique commits, PR/Issue links, and worktree usage. The user decides whether to remove them.
-
-### Accidental branch/commit loss
-
-Attempt recovery from reflog, dangling commits, other refs, bundles, and worktrees. Preserve current state and create a new recovery ref. Do not overwrite existing refs or modify `main`.
+For accidental branch/commit loss, inspect reflog, dangling commits, other refs, bundles, and worktrees. Preserve current state and create a recovery ref. Never overwrite existing refs. Rewriting history or force-pushing requires explicit authorization.
 
 ## Main branch integrity
 
-Monitor `main` as a read-only reference. If it changes externally, compare the new state with the previously observed state, reassess the task branch and PR, and inform the user when the change materially affects the work. Do not treat external changes as permission for the agent to modify `main`.
+The default workflow intentionally permits work on `main`. Do not treat `main` as universally read-only. Still protect it from accidental destructive operations: inspect the target and effects before resets, history rewrites, force-pushes, or other high-impact changes, and obtain the required explicit authorization.
+
+When the advanced workflow is active, follow the project's documented protection and integration policy for `main`; do not assume the default main-only workflow applies.
