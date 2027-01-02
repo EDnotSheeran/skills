@@ -15,14 +15,14 @@
 <p align="center">
   <strong>A personal engineering system for AI-assisted software development.</strong>
   <br />
-  Reusable agents and skills that encode the owner's preferred Stack, workflows, engineering judgment, and quality bar.
+  Reusable agents and skills that encode the Stack, workflows, engineering judgment, and quality bar I prefer.
 </p>
 
 ---
 
 ## Identity
 
-This repository is intentionally **personal and opinionated**. It is designed to make AI agents work the way its owner prefers—not to provide a neutral catalogue of every possible engineering approach.
+This repository is intentionally **personal and opinionated**. It is designed to make AI agents work the way I prefer—not to provide a neutral catalogue of every possible engineering approach.
 
 The documented personal Stack and workflows are the defaults for new work. Existing projects must be inspected before migration, and higher-priority platform, security, and explicit project constraints always apply.
 
@@ -58,7 +58,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 - [conventional-commits](skills/conventional-commits/) — commit format, atomic commits, and commit execution.
 
 ### Web development
-- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including a canonical application folder structure (`nextjs-project-structure.md`).
+- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including a canonical application folder structure (`nextjs-project-structure.md`), Biome, Storybook, live browser preview, and milestone-based Conventional Commits.
 - [web-design-guidelines](skills/web-design-guidelines/) — design-first interface quality, 20 practical UX and Gestalt principles, responsive behavior, accessibility, and browser-based visual validation.
 
 ### Mobile development
@@ -74,6 +74,8 @@ New domains should be added as focused skills with their own Stack, bootstrap pr
 ### Web
 - Next.js (App Router) + TypeScript
 - shadcn/ui + Tailwind CSS
+- Biome (linting and formatting; no ESLint or Prettier)
+- Storybook
 - Zod
 - Prisma
 - Playwright + jsdom
@@ -130,7 +132,7 @@ Skills follow the [Agent Skills specification](https://agentskills.io/) and are 
 
 ## Contributing
 
-Changes should preserve the personal identity of this system. Proposals that introduce alternate defaults should explain why they are needed and how they interact with the owner's preferences.
+Changes should preserve the personal identity of this system. Proposals that introduce alternate defaults should explain why they are needed and how they interact with my preferences.
 
 ## License
 
