@@ -50,7 +50,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 ## 🎯 Skills
 
 ### Core
-- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, fixed project records, autonomous execution loop, delegation, and completion gates.
+- [orchestrator](skills/orchestrator/) — two-phase planning and implementation, fixed project records (`docs/project/`), autonomous execution loop, delegation, and completion gates.
 - [development-standards](skills/development-standards/) — personal engineering preferences shared across development domains.
 
 ### GitHub and version control
@@ -58,7 +58,7 @@ A repository agent definition does not guarantee that a particular AI environmen
 - [conventional-commits](skills/conventional-commits/) — commit format, atomic commits, and commit execution.
 
 ### Web development
-- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including a canonical application folder structure.
+- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow, including a canonical application folder structure (`nextjs-project-structure.md`).
 - [web-design-guidelines](skills/web-design-guidelines/) — design-first interface quality, responsive behavior, accessibility, and browser-based visual validation.
 
 ### Mobile development
