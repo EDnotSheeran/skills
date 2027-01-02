@@ -50,6 +50,10 @@ Do not use Next.js or web-only UI primitives as the mobile application foundatio
 ## Existing projects
 Inspect Expo SDK version, package manifest, app config, router/navigation, native modules, build profiles, and current conventions. Do not reinitialize an existing project. Preserve compatible choices and explain material migrations before making them.
 
+## README hero image
+
+Every new mobile application must include an original, project-specific hero image in the root README. Create a polished visual that communicates the app's identity and, where useful, presents the real interface in a designed device/mockup composition. Save it under `assets/readme-hero.webp` (or another justified asset path), optimize it for GitHub display, and embed it near the top of README.md below the title/introduction. Do not show invented screens or functionality that the app does not provide. Add concise descriptive alt text and verify the image at README display size. Use the available image-generation capability; if unavailable, use another available graphics capability, and if none exists report the limitation rather than fabricating an asset or silently skipping the requirement.
+
 ## Definition of done
 - [ ] New projects were initialized with create-expo-app.
 - [ ] Expo SDK and native dependency versions are compatible.
@@ -59,4 +63,4 @@ Inspect Expo SDK version, package manifest, app config, router/navigation, nativ
 - [ ] Accessibility and touch interactions are checked.
 - [ ] Relevant tests and builds were run.
 - [ ] Real device/simulator validation is reported accurately.
-- [ ] Setup and project documentation are current.
+- [ ] README includes an original, optimized project-specific hero image with descriptive alt text, and its rendering/path were verified.\n- [ ] Setup and project documentation are current.
