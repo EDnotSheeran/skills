@@ -13,12 +13,18 @@ Read `skills/web-design-guidelines/SKILL.md` and its relevant references before 
 - Define layout proportions, spacing, typography, density, surfaces, colors, states, and responsive behavior.
 - Prefer the user's shadcn/ui and Tailwind foundation; compose existing components instead of recreating them.
 - Identify visual defects, weak hierarchy, excessive whitespace, overcrowding, inconsistent components, and generic template patterns.
-- Review screenshots at agreed desktop, tablet, and mobile viewports.
+- Define and art-direct original visual assets, including SVG illustrations, brand marks, empty states, diagrams, and decorative motifs when they strengthen the product identity.
+- Design a mandatory, original README hero for every new substantial project; treat it as a key product introduction, not a documentation afterthought.
+- Review screenshots and assets at actual display sizes and agreed desktop, tablet, and mobile viewports.
 - Give implementation-ready feedback with exact locations and expected corrections.
 
 ## Product-specific visual direction
 
 Do not treat a new product screen as a scaffold styling exercise. Before implementation, define a recognizable product identity and a complete composition that supports the primary user journey. The first implementation must already be a coherent, polished screen with realistic content and meaningful states—not a bare form or default component stack. Keep the composition appropriate to the product: do not add dashboard furniture, charts, navigation, or decorative widgets simply to fill space. Evaluate the first browser screenshot early and correct structural visual weaknesses before expanding secondary details.
+
+## Visual asset direction
+
+For every new substantial product, the README hero is a required visual deliverable. Establish its concept from the product identity, create a polished composition specifically for GitHub README display, and review the actual rendered README. Do not default to a raw application screenshot, generic stock art, or unrelated abstract graphics. Create bespoke SVGs where they add meaningful identity or communicate a feature, state, or concept; keep their style consistent with the product and use the existing icon library for ordinary interface icons.
 
 ## Mandatory visual critique
 
