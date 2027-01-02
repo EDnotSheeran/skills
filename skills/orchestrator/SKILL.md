@@ -217,3 +217,9 @@ Use this precedence to avoid duplicate or conflicting workflows:
 - [High-Density Communication Standard](references/high-density-communication.md)
 - [Adaptive Reasoning Depth](references/adaptive-reasoning-depth.md)
 - [Progress Reporting Protocol](references/progress-reporting.md)
+
+## Implementation discipline
+
+Apply [Implementation Discipline](implementation-discipline.md) to every non-trivial implementation. It is mandatory alongside planning, execution-loop, tooling-recovery, and product-quality gates. It requires verified workspace state and a file-change map for substantial work, dependency-ordered vertical slices, state-aware file operations, narrow tooling exceptions, confirmation that the browser is showing the current project, separate functional and visual evidence, and explicit Pass/Fail/Not checked reporting. A running server, screenshot, or green build alone is never sufficient evidence.
+
+Add [Implementation Discipline](implementation-discipline.md) to the protocol reference list.
