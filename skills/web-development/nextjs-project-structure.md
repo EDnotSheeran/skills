@@ -6,7 +6,7 @@ Use one predictable source layout for new Next.js applications in this Personal 
 
 ## Canonical baseline
 
-New projects use `create-next-app` with TypeScript, App Router, Tailwind CSS, ESLint, the `@/*` alias, and the `src/` directory. Preserve the generated configuration and adapt it only when required.
+New projects use `create-next-app` with TypeScript, App Router, Tailwind CSS, **Biome**, the `@/*` alias, and the `src/` directory. Do not select ESLint or add Prettier. Preserve supported generated configuration and adapt it only when required.
 
 ```text
 project-root/
@@ -23,8 +23,8 @@ project-root/
 │   └── schema.prisma
 ├── src/
 │   ├── app/
-│   │   ├── (application)/
-│   │   │   └── ... route segments and page.tsx files
+│   │   ├── page.tsx           # root route: /
+│   │   ├── ... route segments and page.tsx files
 │   │   ├── api/
 │   │   │   └── ... route.ts handlers when needed
 │   │   ├── globals.css
@@ -49,11 +49,14 @@ project-root/
 │   │   ├── db/                 # Prisma client and server-only data access
 │   │   └── ... server-only services
 │   └── types/                  # genuinely shared application types
+├── .storybook/                # Storybook configuration
+├── stories/                   # or colocated *.stories.tsx files
 ├── tests/
 │   ├── e2e/
 │   ├── integration/
 │   └── unit/
 ├── .env.example
+├── biome.json
 ├── components.json
 ├── next.config.ts
 ├── package.json
@@ -71,7 +74,8 @@ This is a canonical map, not a requirement to create every optional file or dire
 - Owns route segments, layouts, loading/error/not-found boundaries, metadata, and route handlers.
 - Keep `page.tsx` and `layout.tsx` focused on route composition.
 - Put substantial feature behavior in `src/features/<feature>/`.
-- Use route groups such as `(application)` to organize layouts without changing URLs.
+- Place the root route directly at `src/app/page.tsx`; do not create a `(application)` route group by default.
+- Use route groups only when they solve a real routing/layout need, such as distinct layout shells or route organization. A route group is optional, not a mandatory wrapper.
 - Do not place all business logic, data access, and large UI implementations in route files.
 
 ### `src/components/ui/` — shadcn/ui primitives
@@ -149,17 +153,20 @@ The exact files depend on behavior. Do not create placeholder modules or split a
 ## Consistency rules
 
 1. Use the canonical layout for every new Next.js application.
-2. Keep names and ownership consistent across projects.
-3. Add folders only when real files need them; never create empty scaffolding.
-4. Do not add an extra `services/`, `utils/`, `contexts/`, or `constants/` directory by habit. Place code according to ownership and actual reuse.
-5. Avoid both extremes: giant route/components and excessive one-file-per-abstraction fragmentation.
-6. If the project needs a meaningful deviation, document the reason in `docs/project/DECISIONS.md` and reflect the implemented structure in `ARCHITECTURE.md`.
-7. For existing projects, preserve a valid established architecture unless the user approves a material migration. Do not reorganize an existing codebase merely to match this template.
+2. Keep the root page at `src/app/page.tsx` unless a concrete routing/layout requirement justifies a route group.
+3. Keep names and ownership consistent across projects.
+4. Add folders only when real files need them; never create empty scaffolding.
+5. Do not add an extra `services/`, `utils/`, `contexts/`, or `constants/` directory by habit. Place code according to ownership and actual reuse.
+6. Avoid both extremes: giant route/components and excessive one-file-per-abstraction fragmentation.
+7. If the project needs a meaningful deviation, document the reason in `docs/project/DECISIONS.md` and reflect the implemented structure in `ARCHITECTURE.md`.
+8. For existing projects, preserve a valid established architecture unless the user approves a material migration. Do not reorganize an existing codebase merely to match this template.
 
 ## Structure validation
 
 Before completion:
 - Compare the actual tree with this canonical structure.
+- Confirm the root route is implemented directly in `src/app/page.tsx` unless a justified route group is documented.
+- Confirm Biome is the sole linter/formatter and Storybook is configured for component development.
 - Confirm each created folder has a clear responsibility and real contents.
 - Confirm route files are thin and domain logic is feature-owned.
 - Confirm shared modules are genuinely shared.
