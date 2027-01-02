@@ -429,6 +429,19 @@ Lighthouse is optional, not a routine requirement. Use it at significant project
 
 Lighthouse scores do not replace visual judgment, manual accessibility checks, or Playwright validation.
 
+## Visual acceptance is stricter than responsiveness
+
+Do not approve a screen because it loads, has no overflow, or looks tidy at one viewport. A visually weak page can be technically responsive. Evaluate the product as a complete composition and explicitly ask:
+
+- Is the available viewport used intentionally, with a balanced relationship between content width, margins, and vertical regions?
+- Is the primary task visually obvious, and do title, supporting context, editor/content, and actions have clear hierarchy?
+- Is whitespace deliberate, or is meaningful content compressed into a small cluster surrounded by accidental emptiness?
+- Do typography, component scale, spacing, and contrast communicate a coherent product identity?
+- Does the interface feel designed for its specific product, rather than a default collection of shadcn controls?
+- Are important states and realistic content represented, not just the happy-path form?
+
+Capture the entire initial viewport at the primary desktop size and representative tablet/mobile sizes. Record specific findings with viewport, region, impact, and expected correction. Fix all reproducible high- and medium-impact issues and inspect new screenshots. Do not fill empty space with arbitrary widgets; improve the actual information architecture and composition. A screenshot is evidence to inspect, not proof of quality by itself.
+
 ## Independent visual quality review
 
 For substantial UI work, a successful implementation pass is not sufficient. Perform a separate critique pass after the first browser validation.
@@ -455,7 +468,7 @@ A UI task is complete only when applicable items below have been satisfied:
 - [ ] Accessibility basics and keyboard interactions have been checked.
 - [ ] The application has been opened in a browser and inspected with Playwright.
 - [ ] Screenshots have been captured and reviewed.
-- [ ] Visible issues have been corrected or explicitly reported.
+- [ ] The full initial viewport has passed a composition critique; accidental whitespace, weak hierarchy, and generic component assembly have been addressed.\n- [ ] Visible issues have been corrected or explicitly reported.
 - [ ] No unnecessary backend or unrelated dependency has been introduced.
 - [ ] Significant architectural or design-system changes have user approval.
 
