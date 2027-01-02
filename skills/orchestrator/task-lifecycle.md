@@ -164,5 +164,6 @@ For substantial product work, apply `product-quality-gates.md` before moving a t
 - Every `done` task has passing acceptance evidence.
 - Every `cancelled` task has a reason.
 - Every active blocker has an owner or explicit external dependency and an unblock condition.
-- A task cannot be `done` because a commit exists, a build passed, or an implementation was merely written.\n- A substantial product task cannot be `done` while any applicable mandatory product-quality gate fails or remains unchecked.
+- A task cannot be `done` because a commit exists, a build passed, or an implementation was merely written.
+- A substantial product task cannot be `done` while any applicable mandatory product-quality gate fails or remains unchecked.
 - Orchestrator owns the final review and ensures all completed tasks integrate into the user-visible outcome.
