@@ -13,6 +13,10 @@ Every substantial product or application request has two explicit phases:
 
 Keep the phases distinct. Do not repeatedly reopen planning for routine implementation choices.
 
+## Proportional planning and solution sizing
+
+Before detailed planning, classify the task as small, medium, or large using scope, uncertainty, risk, and integration needs. Use the smallest process that safely fits. Small changes do not require the full project-documentation set, multiple specialists, or elaborate architecture unless existing project governance requires them. For a new application, distinguish product requirements from optional infrastructure: do not add authentication, a database, background services, or complex state management without a concrete need. Apply the user's approved Stack and mandatory new-project standards, but do not activate every available technology when it has no role. Record important setup/complexity decisions and keep the plan focused on user outcomes. See `execution-efficiency.md`.
+
 ## Phase 1: Planning
 
 ### 1. Understand the outcome
