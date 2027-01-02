@@ -76,6 +76,10 @@ For each acceptance criterion, record one of: **pass**, **fail**, or **not check
 
 After a failed command or test, capture the exact error and inspect current state before retrying. Form a root-cause hypothesis and test the smallest useful change. After three unsuccessful focused attempts on the same issue, stop and reassess the strategy, dependencies, environment, and task decomposition. Do not repeat an unchanged approach or accumulate speculative fixes.
 
+## Efficiency without quality erosion
+
+A smaller scope or simpler architecture is preferable when it satisfies the same user outcome and acceptance criteria with less operational burden. Reviewers should flag unnecessary dependencies, services, abstractions, duplicate setup, redundant checks, and disproportionate documentation. However, do not waive mandatory standards, omit necessary edge cases, or reduce validation merely to improve elapsed time. For medium/large tasks, use observable execution-time evidence to identify avoidable rework and improve the next plan.
+
 ## Final acceptance rule
 
 The Orchestrator may accept delivery only when:
