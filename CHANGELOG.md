@@ -8,6 +8,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Practical UX principles guide covering 20 UX and Gestalt principles, contextual application, trade-offs, interface examples, and a review checklist for the web design skill.
 - Evidence-based task lifecycle with fixed statuses, allowed transitions, dependency handling, independent review, acceptance evidence, blocker records, and interruption recovery.
 - Canonical project documentation layout under `docs/project/` with fixed project brief, plan, task tracker, decision log, architecture, and validation records.
 - Canonical Next.js application folder architecture with consistent route, component, feature, server, shared-library, test, and documentation ownership.
