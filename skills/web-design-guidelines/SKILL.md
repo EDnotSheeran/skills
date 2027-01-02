@@ -509,3 +509,21 @@ At the primary 1920×1080 viewport, inspect the full composition: page width, ma
 Capture both viewport screenshots and full-page screenshots when useful. A full-page screenshot does not replace checking the initial viewport, because users must see a well-composed first screen without unnecessary scrolling.
 
 Also test just above and below important layout breakpoints when practical.
+
+## Visual quality acceptance standard
+
+A functional layout is not automatically a finished design. Before accepting a screen, evaluate the actual rendered composition against the product's purpose and the approved visual direction.
+
+- Establish a recognizable product identity; avoid generic component assembly and default-template appearance.
+- Make the primary task, content hierarchy, and primary action immediately understandable.
+- Balance content density and whitespace. Large empty regions must be intentional and serve focus; oversized editors/cards or tiny content clusters must have a product rationale.
+- Use realistic content and meaningful empty, populated, loading, error, success, selected, and disabled states where applicable.
+- Verify typography hierarchy, line lengths, alignment, spacing rhythm, surface treatment, icon consistency, and action prominence.
+- Check responsive reflow and interaction affordances at the planned desktop, tablet, and mobile viewports. Do not treat a scaled desktop screenshot as responsive validation.
+- Inspect keyboard focus, labels, contrast, target sizes, and reduced-motion behavior where applicable.
+- Compare fresh browser screenshots with the product brief and visual plan. Do not grade only by whether the result looks polished in isolation.
+- After fixing high- or medium-impact findings, capture and inspect fresh screenshots. A screenshot captured but not reviewed is not evidence of visual acceptance.
+
+For a focused utility such as a notes app, sophistication comes from excellent proportions, typography, editing ergonomics, navigation clarity, and thoughtful states—not from adding dashboard widgets or decorative furniture. A deliberately minimal interface can pass when its simplicity is purposeful and the workspace uses available space effectively.
+
+Apply `skills/orchestrator/implementation-discipline.md` to confirm the browser is showing the current project and intended route, and to keep functional and visual evidence separate.
