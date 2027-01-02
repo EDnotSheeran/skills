@@ -104,8 +104,14 @@ Use the project's actual scripts and installed tooling; do not assume package sc
 ## Existing projects
 Inspect package manifests, lockfiles, Next.js version, component registry/configuration, Tailwind setup, Prisma schema, auth configuration, tests, and current architecture before changing anything. Do not rerun project initialization in an existing app. Do not install the whole shadcn catalogue retroactively without assessing project impact; add the missing official components required by the task. Explain material deviations and preserve working behavior.
 
+## Standards compliance and repository hygiene
+
+Before accepting a new or enhanced web project, inspect the actual repository against this skill and `nextjs-project-structure.md`. Verify that Biome is configured and is the sole lint/format tool for new projects, Storybook starts and has meaningful stories, the root route and feature ownership follow the canonical structure, and dependencies are used and justified. Do not accept ESLint/Prettier substitutions or missing Storybook as harmless deviations from the new-project standard. Existing-project deviations must be identified as pre-existing or newly introduced; do not migrate a mature project without authorization.
+
+Inspect `.gitignore` and the complete Git diff for local databases (SQLite files and journals), generated build/test output, screenshots, traces, coverage, local environment files, secrets, and machine-specific artifacts. Keep migrations and seed fixtures where appropriate, but never commit a live local database or private user data. Ensure tests use isolated disposable data and cannot delete or mutate the user's real database.
+
 ## Definition of done
-- [ ] Project was bootstrapped with create-next-app if it was a new project.
+- [ ] Actual repository configuration and structure were checked against the personal Stack and canonical architecture.\n- [ ] No live local database, secret, environment file, or machine-specific generated artifact is committed.\n- [ ] Project was bootstrapped with create-next-app if it was a new project.
 - [ ] Biome is the only linter/formatter; ESLint and Prettier are absent from new-project configuration.
 - [ ] Storybook is installed, runs, and contains stories for meaningful reusable UI components.
 - [ ] Development commits were created at coherent milestones with valid Conventional Commit messages.
