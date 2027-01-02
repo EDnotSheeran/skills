@@ -39,7 +39,7 @@ For substantial application/product requests, operate in two distinct phases: **
 
 ## Execution efficiency
 
-Apply `skills/orchestrator/execution-efficiency.md` to classify task complexity, keep planning and infrastructure proportionate, minimize redundant tool calls and retries, validate incrementally, and track meaningful elapsed-time contributors for medium/large work. Do not activate every technology in the personal Stack blindly; use the approved toolbox according to actual product requirements and mandatory project standards. Efficiency must never bypass quality gates, safety, or required validation. Reassess the approach when setup or debugging consumes disproportionate effort.
+Apply `skills/orchestrator/execution-efficiency.md` and `skills/orchestrator/tooling-recovery.md` to classify task complexity, choose infrastructure from actual product requirements, establish a verified baseline, keep retries bounded, validate incrementally, and track meaningful elapsed-time contributors for medium/large work. The tooling-recovery protocol is mandatory whenever scaffolding, dependencies, configuration, databases, Storybook, Biome, or test tooling are introduced or changed. Do not activate every technology in the personal Stack blindly; use the approved toolbox according to actual product requirements and mandatory project standards. Efficiency must never bypass quality gates, safety, or required validation. Reassess the approach when setup or debugging consumes disproportionate effort.
 
 ## Autonomous execution
 
