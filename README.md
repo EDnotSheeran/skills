@@ -1,140 +1,139 @@
-# 🚀 Skills
+# 🚀 Personal Development System
 
 <p align="center">
-  <img src="assets/skills-readme-hero.png" alt="Skills — Reusable AI Agent Skills for Software Engineering" width="100%" />
+  <img src="assets/skills-readme-hero.png" alt="Personal Development System — reusable AI agents and skills" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://github.com/EDnotSheeran/skills">
     <img src="https://img.shields.io/badge/GitHub-EDnotSheeran%2Fskills-181717?style=for-the-badge&logo=github" alt="GitHub Repository" />
   </a>
-  <img src="https://img.shields.io/badge/Agent_Skills-Compatible-6366f1?style=for-the-badge" alt="Agent Skills Compatible" />
+  <img src="https://img.shields.io/badge/Personal_Standards-Opinionated-7c3aed?style=for-the-badge" alt="Personal standards" />
   <img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT License" />
 </p>
 
 <p align="center">
-  <strong>Reusable AI agent skills for better software engineering.</strong>
+  <strong>A personal engineering system for AI-assisted software development.</strong>
   <br />
-  A curated collection of specialized skills designed to improve development workflows, enforce engineering standards, and help AI coding agents work more effectively.
+  Reusable agents and skills that encode the owner's preferred Stack, workflows, engineering judgment, and quality bar.
 </p>
 
 ---
 
-## ✨ About
+## Identity
 
-**Skills** is a collection of reusable instructions that extend the capabilities of AI coding agents.
+This repository is intentionally **personal and opinionated**. It is designed to make AI agents work the way its owner prefers—not to provide a neutral catalogue of every possible engineering approach.
 
-Each skill focuses on a specific area of software engineering, providing structured guidelines, workflows, and best practices that can be reused across different projects.
+The documented personal Stack and workflows are the defaults for new work. Existing projects must be inspected before migration, and higher-priority platform, security, and explicit project constraints always apply.
 
-The goal is simple: make AI-assisted development more consistent, reliable, and productive.
+The central principle is **autonomous execution with evidence-backed completion**: agents should plan, implement, test, critique, correct, and deliver without requiring repeated user prompts for routine engineering decisions.
 
-## 🎯 Available Skills
+## Architecture
 
-<table>
-  <tr>
-    <td width="50%">
-      <h3>🔖 conventional-commits</h3>
-      Defines and enforces Conventional Commits standards, ensuring consistent, meaningful, and structured commit messages.
-      <br /><br />
-      <a href="skills/conventional-commits/"><strong>Explore Skill →</strong></a>
-    </td>
-    <td width="50%">
-      <h3>🐙 github-workflow</h3>
-      Establishes guidelines for Git and GitHub workflows, helping AI agents follow consistent and reliable development practices.
-      <br /><br />
-      <a href="skills/github-workflow/"><strong>Explore Skill →</strong></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3>👮 security-standards</h3>
-      Apply security, supply-chain, prompt-injection, permission,
-      and audit controls during software development and computer-assisted
-      work.
-      <br /><br />
-      <a href="skills/security-standards/"><strong>Explore Skill →</strong></a>
-    </td>
-    <td width="50%">
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3>🎨 web-design-guidelines</h3>
-      Design-first workflow for building polished, complete, responsive, and accessible web interfaces. Covers design judgment, visual validation loops, and completion awareness standards.
-      <br /><br />
-      <a href="skills/web-design-guidelines/"><strong>Explore Skill →</strong></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3>🧠 mega-brain</h3>
-      Primary conversational agent and core operational intelligence for an AI agent. Defines how to reason, decide, plan, execute, delegate, validate, manage uncertainty, and maintain continuity across tasks. Includes a paired Agent entry point at <code>agents/mega-brain/AGENT.md</code>.
-      <br /><br />
-      <a href="skills/mega-brain/"><strong>Explore Skill →</strong></a>
-    </td>
-  </tr>
-</table>
+- **Agents** define reusable roles and responsibilities.
+- **Skills** provide domain knowledge, personal standards, workflows, and quality gates.
+- **The Orchestrator** owns the end-to-end outcome and final quality, whether or not specialist-agent invocation is supported by the runtime.
+
+A repository agent definition does not guarantee that a particular AI environment can invoke subagents. Agents must verify runtime capabilities and never pretend delegation occurred.
+
+## 🤖 Agents
+
+| Agent | Responsibility |
+|---|---|
+| [orchestrator](agents/orchestrator/) | Primary agent; plans, executes, coordinates, validates, and owns delivery. |
+| [software-architect](agents/software-architect/) | Architecture, domain boundaries, data models, and technical decisions. |
+| [ui-designer](agents/ui-designer/) | Visual direction, interface composition, interaction design, and visual critique. |
+| [qa-engineer](agents/qa-engineer/) | Acceptance testing, regressions, responsive behavior, and validation evidence. |
+| [code-reviewer](agents/code-reviewer/) | Independent review of correctness, security, maintainability, and regression risk. |
+| [github-manager](agents/github-manager/) | Git, commits, branches, pull requests, issues, releases, and workflows. |
+
+## 🎯 Skills
+
+### Core
+- [orchestrator](skills/orchestrator/) — autonomous execution loop, delegation, quality contract, and completion gates.
+- [development-standards](skills/development-standards/) — personal engineering preferences shared across development domains.
+
+### GitHub and version control
+- [github-workflow](skills/github-workflow/) — Git and GitHub operations, task lifecycle, PRs, workflows, and releases.
+- [conventional-commits](skills/conventional-commits/) — commit format, atomic commits, and commit execution.
+
+### Web development
+- [web-development](skills/web-development/) — mandatory personal Next.js and full-stack web workflow.
+- [web-design-guidelines](skills/web-design-guidelines/) — design-first interface quality, responsive behavior, accessibility, and browser-based visual validation.
+
+### Mobile development
+- [mobile-development](skills/mobile-development/) — Expo and React Native project setup, architecture, and validation.
+
+### Security
+- [security-standards](skills/security-standards/) — secure development, supply-chain, prompt-injection, permissions, and audit controls.
+
+New domains should be added as focused skills with their own Stack, bootstrap procedure, architecture, testing strategy, and definition of done. Keep the core standards cross-domain.
+
+## Personal Stack
+
+### Web
+- Next.js (App Router) + TypeScript
+- shadcn/ui + Tailwind CSS
+- Zod
+- Prisma
+- Playwright + jsdom
+- Better Auth
+
+New Next.js projects must use the official `create-next-app` CLI. New projects initialize shadcn/ui and install the full official component catalogue using the currently supported CLI operation.
+
+### Mobile
+- Expo
+- React Native
+- TypeScript
+- Expo Router by default for new projects, subject to current official compatibility guidance.
+
+## Autonomy and quality
+
+For non-trivial work, the Orchestrator applies a closed execution loop:
+
+**Understand → Inspect → Plan → Execute → Self-review → Independent review → Correct → Integrate → Validate → Deliver**
+
+A task is not complete merely because code was written, a command was attempted, or a build succeeded. Required acceptance criteria and validation evidence must be satisfied. If a tool or environment is unavailable, agents must use safe alternatives where possible and report the exact limitation.
+
+Maximum autonomy means independently handling routine research, implementation, dependency setup, testing, and corrections. It does not bypass security policies or approval gates for destructive, irreversible, production-impacting, or externally consequential actions.
 
 ## 📦 Installation
 
 This repository is compatible with the official [Skills CLI](https://github.com/vercel-labs/skills).
 
-### 🔍 List available skills
-
+### List available skills
 ```bash
 npx skills add EDnotSheeran/skills --list
 ```
 
-### ⚡ Install all skills
-
+### Install all skills
 ```bash
 npx skills add EDnotSheeran/skills --all
 ```
 
-### 🎯 Install a specific skill
-
-Replace `<skill-name>` with the folder name of the skill you want, for example `security-standards`:
-
+### Install one skill
+Replace `<skill-name>` with the desired folder name:
 ```bash
 npx skills add EDnotSheeran/skills --skill <skill-name>
 ```
 
-### 🌎 Global installation
-
-Add the `-g` flag to make skills available across your projects:
-
+### Global installation
 ```bash
 npx skills add EDnotSheeran/skills --all -g
 ```
 
-## 🤖 Compatibility
+Agent files are available in `agents/` and may need to be installed or configured separately according to the target agent runtime.
 
-These skills follow the [Agent Skills specification](https://agentskills.io/) and are designed to work with compatible AI coding agents.
+## Compatibility
 
-For installation options and supported agents, check the [Skills CLI documentation](https://github.com/vercel-labs/skills).
+Skills follow the [Agent Skills specification](https://agentskills.io/) and are intended for compatible AI coding agents. Runtime capabilities vary; consult the target agent's documentation for agent discovery, subagent invocation, browser access, and tool permissions.
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, suggestions, and improvements are welcome!
+Changes should preserve the personal identity of this system. Proposals that introduce alternate defaults should explain why they are needed and how they interact with the owner's preferences.
 
-If you have an idea for a new skill or want to improve an existing one:
+## License
 
-1. Open an issue to discuss your idea.
-2. Submit a pull request with your proposed changes.
-3. Help make AI-assisted software development better.
+MIT — see [LICENSE](LICENSE).
 
-## 📄 License
-
-This project is distributed under the [MIT License](LICENSE).
-
-## 👨‍💻 Author
-
-Created and maintained by **[EDnotSheeran](https://github.com/EDnotSheeran)**.
-
----
-
-<p align="center">
-  <strong>Built to make AI-assisted development better. 💜</strong>
-  <br />
-  <sub>Explore. Build. Improve.</sub>
-</p>
+Created and maintained by [EDnotSheeran](https://github.com/EDnotSheeran).
