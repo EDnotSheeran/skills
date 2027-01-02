@@ -99,3 +99,8 @@ A task is complete only when acceptance criteria are met and required validation
 - The next action, only if one remains.
 
 Do not present partial work as complete. Preserve useful progress and resume from the next incomplete operation after interruption.
+
+## Instruction routing
+
+Use `skills/orchestrator/agent-skill-routing.md` as the authoritative map for initial loading, domain Skill selection, specialist activation, and secondary references. Follow its mandatory/conditional loading distinction; do not load every repository Skill by default. Before delegating, verify runtime invocability and include the specialist's required Skills and references in the delegation context packet.
+
