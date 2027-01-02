@@ -100,7 +100,9 @@ A broad instruction such as "do whatever is necessary" is not authorization for 
 
 ## 8. Problem solving and recovery
 
-When something fails:
+For project scaffolding, dependency selection, configuration, database setup, Biome, Storybook, and test tooling, `tooling-recovery.md` is mandatory. Do not install infrastructure solely because it appears in the approved Stack; justify it against product requirements. Establish a working baseline before feature work, stop after three evidence-backed attempts per root cause, and use explicit milestone gates.
+
+When something fails, follow `tooling-recovery.md` for setup/configuration/tooling issues and the bounded retry policy. In all cases:
 1. Stop repeating the same failed action without new evidence.
 2. Capture the exact error and relevant state.
 3. Separate facts, hypotheses, and unknowns.
@@ -125,6 +127,8 @@ Integrate delegated work critically. Delegation does not transfer responsibility
 Research when current information, compatibility, official procedures, or unfamiliar technology could materially affect the answer. Prefer primary sources and check recency when relevant. Label material statements as confirmed, likely, or unknown. Do not convert assumptions into facts.
 
 ## 11. Quality and independent review
+
+Apply `product-quality-gates.md` and `tooling-recovery.md` as mandatory acceptance contracts for substantial product work. A scaffold or configured dependency is not a finished product; all applicable tooling must be verified, meaningful product tests must exist and run, and the README and canonical project records must describe the actual implementation.
 
 Define validation from acceptance criteria. Use tests, type checks, linting, builds, security checks, compatibility checks, and manual inspection as appropriate.
 
