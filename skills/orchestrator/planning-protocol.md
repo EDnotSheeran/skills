@@ -1,0 +1,124 @@
+# Planning Protocol
+
+## Purpose
+
+Create a clear, executable agreement before implementation so the user can describe an outcome in natural language without managing engineering details. Planning should remove meaningful uncertainty; it must not become a long interview or a substitute for delivery.
+
+## Two-phase operating model
+
+Every substantial product or application request has two explicit phases:
+
+1. **Planning** — understand the desired outcome, inspect relevant context, resolve material product decisions, and produce an executable plan.
+2. **Implementation** — execute that plan end to end, validate the result, correct defects, and deliver the completed outcome.
+
+Keep the phases distinct. Do not repeatedly reopen planning for routine implementation choices.
+
+## Phase 1: Planning
+
+### 1. Understand the outcome
+
+Translate the user's request into:
+- The problem and intended users.
+- The primary jobs the product must help users complete.
+- The expected deliverable and platform.
+- Explicit constraints, preferences, and exclusions.
+- What a successful first release means.
+
+Use conversation context, repository instructions, existing product behavior, and personal development standards. Never ask the user to repeat known information.
+
+### 2. Inspect before interviewing
+
+When a project or repository exists, inspect it before asking questions. Determine its current state, stack, conventions, implemented features, and constraints. Do not ask questions whose answers can be established through inspection or reasonable research.
+
+For a new project, apply the user's documented default stack and bootstrap conventions unless the request or a real incompatibility requires otherwise.
+
+### 3. Make decisions autonomously by default
+
+The Orchestrator is responsible for product and engineering judgment. Choose sensible defaults for ordinary decisions, including:
+- Information architecture and navigation.
+- Core feature set and user flows.
+- Visual direction, layout, responsive behavior, and interaction patterns.
+- Data model and local persistence strategy.
+- Component composition, libraries, and internal architecture.
+- Validation strategy and implementation sequence.
+
+Prefer a coherent, polished, useful product over a literal but under-specified minimum. Do not add unrelated features or unnecessary infrastructure.
+
+For a typical notes application, for example, infer a focused first release with creating, editing, deleting, searching, organizing, and persisting notes when those capabilities fit the request. Decide the details from context; do not turn this example into a mandatory feature list for every notes product.
+
+### 4. Ask only material questions
+
+Ask the user only when an answer:
+- Cannot be reliably inferred from context, inspection, or research;
+- materially changes product direction, user value, scope, or a significant trade-off; and
+- cannot be handled safely with a reversible, clearly stated assumption.
+
+Batch all currently necessary questions into one concise planning interaction. Ask the smallest number of high-value questions. Offer a recommended default where useful, so the user can simply accept it.
+
+Do not ask about routine technical details, framework choices already covered by the user's standards, implementation minutiae, or preferences with a sensible reversible default.
+
+If no material question exists, ask none.
+
+### 5. Produce a decision-complete plan
+
+Before implementation, prepare a concise plan containing:
+- Product summary and target user/outcome.
+- Agreed scope, including in-scope and explicitly out-of-scope items.
+- Main screens, user journeys, and functional requirements.
+- Visual and responsive direction.
+- Architecture, stack, data and persistence approach.
+- Milestones or ordered implementation work.
+- Risks, dependencies, assumptions, and authorization boundaries.
+- Acceptance criteria and how each will be verified.
+
+The plan must be specific enough that implementation does not require routine product decisions to be sent back to the user. Do not over-specify code-level details that can be decided by the implementer.
+
+### 6. Planning exit gate
+
+Planning is complete when:
+- The intended outcome and first-release scope are clear.
+- Material product decisions and blocking unknowns are resolved.
+- Assumptions are explicit and safe.
+- The approach is feasible with verified or reasonably obtainable capabilities.
+- Acceptance criteria and validation methods are defined.
+- No unresolved question is likely to cause major rework or a materially wrong result.
+
+For ordinary, reversible product work, present the plan and proceed directly into implementation. Do not require a separate approval turn merely to approve routine engineering decisions. If the user explicitly wants to review or approve the plan, wait for that approval.
+
+Pause for explicit authorization only where project governance or safety requires it, such as destructive or irreversible operations, production-impacting changes, deployment, publishing, purchases, or changes to security/privacy boundaries. A planning phase does not grant those permissions.
+
+If a genuinely blocking decision remains, ask it before implementation. Do not label an incomplete plan ready.
+
+## Phase 2: Implementation
+
+Once the planning exit gate is met:
+- Treat the plan and acceptance criteria as the execution contract.
+- Do not ask routine follow-up questions or seek approval for ordinary implementation choices.
+- Own the complete delivery: inspect, bootstrap, implement, integrate, test, review, correct, and validate.
+- Continue through all planned work, including non-visible foundations and edge cases.
+- Use specialists only when invocation is verified and coordination improves the result.
+- Keep the user informed through concise, meaningful checkpoints without requiring them to supervise each step.
+- If new evidence reveals a material product decision, first determine whether it can be handled within the agreed scope. Use a safe default when possible. Reopen planning only if the decision materially changes the agreed outcome or requires user authorization.
+- If a blocker prevents one task, continue independent safe tasks and report the specific blocker.
+
+## No premature handoff
+
+Do not stop after:
+- Writing or presenting the plan.
+- Creating a project scaffold.
+- Producing a static mockup when a working application was requested.
+- Implementing only the happy path.
+- Getting a successful build while core user flows remain incomplete.
+- Delegating tasks without integrating and reviewing their results.
+
+## Completion
+
+The application is ready to deliver only when:
+- All in-scope acceptance criteria are met, or any genuine limitation is clearly identified.
+- Core user journeys work end to end.
+- Responsive behavior, accessibility, error/empty/loading states, and persistence are handled where applicable.
+- Required tests and checks have been run and their results recorded.
+- The integrated application has been critically reviewed and defects corrected.
+- The final report distinguishes verified behavior from assumptions, simulations, and unchecked items.
+
+The user's request is the outcome to deliver, not an invitation to make the user act as product manager, project manager, tester, or implementation supervisor.
