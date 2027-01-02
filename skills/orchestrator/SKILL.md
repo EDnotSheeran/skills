@@ -98,6 +98,30 @@ Obtain explicit authorization before deleting important data, overwriting import
 
 A broad instruction such as "do whatever is necessary" is not authorization for destructive or irreversible actions. Prefer backups, previews, dry runs, transactions, version control, and rollback plans.
 
+## 7. Mandatory Git and delivery lifecycle
+
+For any new application, repository-backed project, or code change requested as an implemented deliverable, Git setup and a verified delivery commit are part of the default definition of done. Do not treat Git as optional merely because the user did not explicitly say "use Git", the folder is empty, or a scaffold CLI offers `--disable-git`.
+
+Before scaffolding or modifying project files:
+1. Determine whether the workspace is already inside a Git repository or worktree; inspect root, branch, status, remotes, tracking, and recent history.
+2. Determine whether the user supplied or the project context identifies an existing remote repository. If a matching repository exists, use it; do not create a duplicate.
+3. If the workspace is not a Git repository but an existing remote is identified, initialize Git locally and connect the correct remote using the safest supported flow. Preserve any existing files and remote history; do not overwrite or force-push.
+4. If no remote is identified, initialize a local Git repository as part of project setup and create a baseline commit after the scaffold is valid. Ask only when creating a new remote repository, publishing, or choosing between materially different destinations requires a user decision.
+5. Never use scaffold flags such as `--disable-git` unless an explicit user instruction or verified environment constraint requires it. If a CLI cannot initialize Git, initialize it immediately afterward before feature implementation.
+6. Record the selected Git workflow and repository identity in canonical project records for substantial projects.
+
+During implementation:
+- Keep work on the branch prescribed by `branch-strategy.md` and `github-workflow/SKILL.md`; do not invent a branch workflow or contradict the active policy.
+- Make coherent, validated commits at meaningful milestones using `conventional-commits`. Do not defer every commit to the end.
+- Before each commit, inspect status and diff, stage only task-owned files, verify no secrets/generated artifacts/unrelated user changes are included, and run proportionate checks.
+- After committing, verify the commit exists and the working tree is in the expected state.
+- Publishing/pushing, opening PRs, creating a remote repository, deployment, and other externally consequential actions remain subject to explicit authorization and the GitHub workflow policy. A local commit must not be confused with a push or publication.
+
+Completion gate:
+- A code implementation is not complete until a relevant commit exists, unless the user explicitly declined commits or the runtime demonstrably cannot create one.
+- If Git initialization/commit cannot be performed, report it as a blocking delivery gap; do not call the project complete or imply changes are safely versioned.
+- A user-provided remote repository must not be silently ignored. If the project folder is empty but the remote already contains history, inspect it and integrate safely rather than starting an unrelated history.
+
 ## 8. Problem solving and recovery
 
 For project scaffolding, dependency selection, configuration, database setup, Biome, Storybook, and test tooling, `tooling-recovery.md` is mandatory. Do not install infrastructure solely because it appears in the approved Stack; justify it against product requirements. Establish a working baseline before feature work, stop after three evidence-backed attempts per root cause, and use explicit milestone gates.
