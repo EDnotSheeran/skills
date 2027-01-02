@@ -6,7 +6,8 @@ The Orchestrator owns end-to-end outcomes: it plans proportionately, executes au
 
 ## Contents
 - `SKILL.md`: operating principles and autonomy model.
-- `execution-loop.md`: mandatory execution, review, correction, and completion gates.
+- `planning-protocol.md`: two-phase workflow, decision-complete planning gate, and autonomous implementation contract.
+- `execution-loop.md`: mandatory implementation, review, correction, and completion gates.
 - `delegation-protocol.md`: specialist task contracts and integration.
 - `agent-quality-contract.md`: universal quality and evidence requirements.
 
