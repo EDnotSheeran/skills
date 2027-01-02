@@ -414,6 +414,16 @@ Lighthouse is optional, not a routine requirement. Use it at significant project
 
 Lighthouse scores do not replace visual judgment, manual accessibility checks, or Playwright validation.
 
+## Independent visual quality review
+
+For substantial UI work, a successful implementation pass is not sufficient. Perform a separate critique pass after the first browser validation.
+
+- When the runtime can invoke specialist agents, ask the `ui-designer` to critique visual hierarchy, composition, consistency, and responsiveness, and ask `qa-engineer` to exercise acceptance flows.
+- When specialist invocation is unavailable, perform distinct reviewer passes yourself: first evaluate the screen as a product designer, then test it as a skeptical end user. Do not describe these as independent-agent reviews.
+- Capture concrete findings with screenshot/viewport context, affected component or region, user impact, and the expected correction.
+- Fix all in-scope, reproducible high- and medium-impact issues before completion. Re-capture and inspect the corrected result.
+- Do not ask the user to discover defects that can be found through the available browser, screenshots, tests, or code inspection.
+
 ## Definition of Done
 
 A UI task is complete only when applicable items below have been satisfied:
