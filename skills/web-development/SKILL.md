@@ -36,6 +36,10 @@ Do not add every technology blindly to a project where it has no role. The stack
 
 Never claim all shadcn components were installed unless the CLI completed successfully and the installed files were inspected.
 
+## Canonical project structure
+
+Every new Next.js application must follow [`nextjs-project-structure.md`](nextjs-project-structure.md). Use its canonical folder ownership and naming rules rather than inventing a different layout per project. Create only folders required by actual code; do not create empty scaffolding. Document justified deviations in `docs/project/DECISIONS.md` and update `docs/project/ARCHITECTURE.md`.
+
 ## Architecture
 - Use Next.js App Router.
 - Prefer feature/domain-oriented organization. Keep route entry points thin and put domain behavior in feature modules.
